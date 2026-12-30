@@ -1,23 +1,28 @@
 # Eterna Appearance Builder
 
-[Open the editor](https://jerryyork3516.github.io/eterna-appearance-builder/) · [简体中文](README.zh-CN.md) · [12-language quick start](docs/quickstart.md) · [Contribute](CONTRIBUTING.md)
+[Edit Bethany in 3D](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en) · [Compare materials](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=en&compare=neck) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md)
 
-Shape an illustrated portrait by dragging its features. Switch between Creator and Designer without losing your changes, then take your look with you as a small JSON file.
+Studio 04 opens on Bethany Morgan, a fictional 43-year-old resident. Drag her features on the model, change the curls, test an expression and inspect the result in three lighting setups. The editor runs in the browser with WebGL 2. No account, paid software, API key or remote renderer is required.
 
-![Mira in the browser with four portraits, color swatches and face controls](docs/editor.png)
+[![Bethany in the public WebGL editor, with the face controls open](docs/studio.png)](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en)
 
-## Try a portrait
+## Try an edit
 
-1. Choose Mira, Noel, Iris or Rei. Drag a cheek sideways, or drag an eye vertically.
-2. Pick skin, hair, eye and clothing colors. Designer adds controls for brow height, nose width and jaw shape.
-3. Toggle Original to compare. Undo and redo keep up to 80 states in this tab.
-4. Save a JSON file. Open it again to restore the same look. A new preset replaces the current look, and Undo brings it back.
+1. Choose **Face → Show points**. Drag a brow, lip corner or cheek. Switch to **Side** to adjust nose depth. Drag empty space to orbit, scroll to zoom and hold the spacebar to compare.
+2. Try **Skin**, **Makeup**, **Hair** and **Fabric**. Inspect the eyes or collar up close. Open **Materials** to compare any two of 19 procedural regions under the same light.
+3. Open **Body** or **Muscle** to switch to a separate sportswear view. Test three poses and inspect the skeleton or surface stretch. Choose **Face** to return to the dressed portrait.
+4. Under **AI edits**, paste `{"changes":{"hairCurl":25,"cornerY":8}}`. Preview it, then choose **Keep** or **Discard**. This is a local parameter editor. It does not call an AI service.
+5. **Save** writes a local `Bethany.json`. Choose **Open** to restore it. Save before reloading or leaving the editor. The language switch keeps your edits. Returning through the Materials link can restore the current look in the same tab.
 
-This release draws original 2D SVG portraits. It has no account, cloud rendering, paid API, tracking script or runtime dependency. Your browser keeps the language preference. Save a file before closing or reloading the tab. The app reads files locally. The hosting provider still handles normal web requests.
+## What ships
+
+The browser downloads the public display geometry, resampled hair, clothing and pose data. The public skin, eyes and regional textures are procedural and differ from the production look. The portrait and body are separate previews. Muscle controls deform the surface. The shirt and curls do not run a physics simulation. **P1 JSON** exports parameters only. Production files, research scans, voices and private services stay outside the release.
+
+Studio has Chinese and English controls. Some messages and local text commands remain Chinese. The [illustrated editor](https://jerryyork3516.github.io/eterna-appearance-builder/portrait.html) remains available with its four presets, Creator and Designer modes, [12 draft languages](docs/quickstart.md) and original save format. [Compare both save formats](docs/format.md).
 
 ## Run locally
 
-Use Node.js 24 and npm. No browser extension or paid software is needed.
+Use Node.js 24 and npm. Serve the files over HTTP so the browser can load modules and model packets.
 
 ```sh
 git clone https://github.com/JerryYork3516/eterna-appearance-builder.git
@@ -26,12 +31,10 @@ npm ci --ignore-scripts
 npm start
 ```
 
-Open [localhost](http://127.0.0.1:4173/). For static hosting, run `npm run build` and serve only `dist/`. Development checks use a local stable Google Chrome installation. Run `npm run check` for formatting, TypeScript, build, locale coverage, unit tests and browser comparisons.
+Open [localhost](http://127.0.0.1:4173/). For static hosting run `npm run build` and serve only `dist/`. Use stable Google Chrome for `npm run check`. This runs formatting, TypeScript checks for the illustrated editor, build, unit tests and browser checks for both editors. Editing is local. The host still handles normal web requests.
 
-## Build on the editor
+## Project
 
-The [versioned appearance component](docs/format.md) keeps project identity separate from visual choices. The editor does not include a 3D body, scanned skin, strand hair, cloth simulation, voice, a Blender exporter or a particle runtime. See the [roadmap](ROADMAP.md).
+[Roadmap](ROADMAP.md) · [Issues](https://github.com/JerryYork3516/eterna-appearance-builder/issues) · [Discussions](https://github.com/JerryYork3516/eterna-appearance-builder/discussions) · [Governance](GOVERNANCE.md) · [Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Releases](CHANGELOG.md) · [Operations](docs/maintainers.md)
 
-[Contributing](CONTRIBUTING.md) · [Issues](https://github.com/JerryYork3516/eterna-appearance-builder/issues) · [Discussions](https://github.com/JerryYork3516/eterna-appearance-builder/discussions) · [Governance](GOVERNANCE.md) · [Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Releases](CHANGELOG.md) · [Operations](docs/maintainers.md)
-
-MIT for the original code and example artwork. See [LICENSE](LICENSE) and [asset and dependency notes](ASSETS.md).
+[MIT](LICENSE) covers the original editor code. Bethany's character assets and third-party materials have separate terms. Read [ASSETS.md](ASSETS.md) before reusing assets.

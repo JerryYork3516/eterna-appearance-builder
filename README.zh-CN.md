@@ -1,23 +1,28 @@
 # Eterna 外观构建器
 
-[打开在线编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN) · [English](README.md) · [12 种语言快速开始](docs/quickstart.md) · [参与贡献](CONTRIBUTING.md)
+[打开 Bethany 三维编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
 
-在浏览器里直接拖动五官，切换简易和专业模式，保存一份能重新编辑的肖像。
+Studio 04 默认打开 43 岁的虚构角色 Bethany Morgan。在模型上直接拖动五官、改变卷发和体型，再换光线检查效果。浏览器需支持 WebGL 2，无需注册、付费软件或 API 密钥。
 
-![简体中文手机版编辑器](docs/mobile.png)
+[![公开版实机画面，Bethany 与面部调节工具](docs/studio-zh.png)](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN)
 
-## 从第一张肖像开始
+## 试着调整一次
 
-1. 选择 Mira、Noel、Iris 或 Rei。横向拖动脸颊，纵向拖动眼睛、眉毛和嘴唇。
-2. 调整肤色、发色、瞳色和衣服颜色。专业模式还提供眉高、鼻宽和下颌滑杆。
-3. 点击原版查看对比，再点一次返回。选择其他预设会替换当前外观，可以撤销。当前标签页最多保留 80 个历史状态。
-4. 保存 JSON，之后用“打开”恢复。关闭或刷新之前请先保存。
+1. 在「面部」点「显示调节点」，拖动眉峰、嘴角或脸颊。切到侧面可以调鼻尖前后。拖空白处旋转，滚轮缩放，按住空格对比。
+2. 在皮肤、妆容、头发、面料四页分别调整外观。点「双眼」或「衣领」看近景。「人体材质」提供 19 个分区，能把两块材质放在相同光线下比较。
+3. 切到「体型」或「肌肉」，查看运动服全身模型。选择放松、抬臂或屈肘，也可以查看骨骼和表面拉伸。点「面部」返回穿衬衫的定妆视图。
+4. 在「AI 调整」输入「卷度增加 25，嘴角上移 8」或粘贴 `{"changes":{"hairCurl":25,"cornerY":8}}`，试调后保留或放弃。网页在本地解析指令，不调用云端模型。
+5. 点「保存档案」下载 `Bethany.json`，用「导入」还原。中途切换语言不丢参数。同一标签页进入材质库后，可通过返回链接恢复外观。刷新或离开前请先保存。
 
-首版采用原创二维矢量肖像。无需注册、付费软件或密钥。文件由浏览器在本地处理，语言偏好保存在本机，网页托管方仍会处理正常的页面请求。尚未提供三维身体、扫描皮肤、毛发与布料模拟、声音、Blender 导出和粒子预览。
+## 公开内容与差异
 
-## 在自己的电脑运行
+浏览器会下载经过处理的 Bethany 展示模型、重采样发丝、服装与姿势数据。公开版使用程序生成的皮肤、眼睛与分区纹理，肤质和制作版有差异。定妆与全身分开预览，肌肉是局部外形控制，衬衫和卷发没有实时物理模拟。「导出 P1」只导出参数。制作工程、研究限定扫描、声音和私有服务均未公开。
 
-准备 Node.js 24 和 npm。
+三维界面支持简中和英文，部分提示和本地短指令仍为中文。[二维肖像编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/portrait.html?lang=zh-CN)保留四个预设、简易与专业模式、[12 种语言初稿](docs/quickstart.md)和原有存档。两种编辑器的[存档格式](docs/format.md)不同。
+
+## 本机运行
+
+准备 Node.js 24 和 npm。三维编辑器需要通过本地 HTTP 服务读取模块与模型数据。
 
 ```sh
 git clone https://github.com/JerryYork3516/eterna-appearance-builder.git
@@ -26,8 +31,8 @@ npm ci --ignore-scripts
 npm start
 ```
 
-访问[本机编辑器](http://127.0.0.1:4173/)。静态部署执行 `npm run build`，只发布 `dist/` 的内容。完整检查需本机装有稳定版 Google Chrome，运行 `npm run check` 即可。
+打开[本机编辑器](http://127.0.0.1:4173/)。静态部署执行 `npm run build`，只发布 `dist/` 的内容。安装稳定版 Google Chrome 后执行 `npm run check`，检查格式、二维版类型、构建、单元测试及两套编辑器的浏览器交互。托管方仍会处理正常的页面请求。
 
-[外观格式](docs/format.md) · [路线图](ROADMAP.md) · [新手任务](https://github.com/JerryYork3516/eterna-appearance-builder/issues) · [讨论区](https://github.com/JerryYork3516/eterna-appearance-builder/discussions) · [翻译](docs/translations.md) · [治理](GOVERNANCE.md) · [行为规范](CODE_OF_CONDUCT.md) · [安全](SECURITY.md) · [维护配置](docs/maintainers.md) · [更新记录](CHANGELOG.md)
+[路线图](ROADMAP.md) · [新手任务](https://github.com/JerryYork3516/eterna-appearance-builder/issues) · [讨论区](https://github.com/JerryYork3516/eterna-appearance-builder/discussions) · [翻译](docs/translations.md) · [治理](GOVERNANCE.md) · [行为规范](CODE_OF_CONDUCT.md) · [安全](SECURITY.md) · [维护配置](docs/maintainers.md) · [更新记录](CHANGELOG.md)
 
-原创代码和示例绘图采用 [MIT 许可](LICENSE)。详见[资产来源](ASSETS.md)。
+原创编辑器代码采用 [MIT 许可](LICENSE)。Bethany 角色数据与第三方材质单独说明，复用前请查看[资产来源](ASSETS.md)。

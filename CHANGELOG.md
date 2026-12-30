@@ -1,5 +1,12 @@
 # Changelog / 更新记录
 
+## 0.2.0
+
+- Studio 04 is the default. Edit Bethany's WebGL portrait, curls, clothes and full-body forms. 首页默认打开 Bethany 三维编辑器。
+- 19 procedural material regions, three poses and four inspection modes. 19 个程序纹理分区、三种测试姿势、四种观察模式。
+- Local parameter preview and Bethany JSON round trip. No production project is required. 提供本地试调、存档与恢复。
+- The illustrated editor and its original saves remain at `portrait.html`. 二维版和旧存档入口保留。
+
 ## 0.1.0
 
 - Four illustrated presets with editable facial proportions, four palettes and undo/redo. 四个原创预设、五官调整、四组颜色和撤销重做。

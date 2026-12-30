@@ -6,7 +6,7 @@ import { decode } from "../dist/model.js";
 import { serve } from "../scripts/serve.mjs";
 const live = process.env.EAB_DEMO;
 const service = live ? null : await serve();
-const url = live || service.url;
+const url = new URL("portrait.html", live || service.url).href;
 let browser;
 try {
   browser = await chromium.launch({ channel: "chrome", headless: true });

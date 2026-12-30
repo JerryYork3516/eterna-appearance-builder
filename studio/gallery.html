@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Eterna · 人体材质库</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #eff4f2;
+      background: #13171a;
+      --line: #31383c;
+      --muted: #99a7ae;
+      --mint: #b1ead5;
+      font:
+        14px/1.55 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        sans-serif;
+    }
+    header,
+    main,
+    .row,
+    .tools,
+    .tog,
+    .brand,
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    .row,
+    .tools {
+      justify-content: space-between;
+    }
+    header {
+      height: 64px;
+      padding: 0 2.1%;
+      background: #181d21;
+      border-bottom: 1px solid var(--line);
+    }
+    a {
+      color: var(--mint);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    header svg {
+      width: 30px;
+      color: var(--mint);
+    }
+    header strong {
+      letter-spacing: 3px;
+    }
+    header span {
+      border-left: 1px solid #485052;
+      padding-left: 18px;
+      margin-left: 6px;
+      color: #c1cacd;
+    }
+    main {
+      align-items: stretch;
+      gap: 0;
+      max-width: 1880px;
+      margin: auto;
+    }
+    nav {
+      width: 220px;
+      flex: none;
+      background: #171c20;
+      border-right: 1px solid var(--line);
+      padding: 14px;
+      height: calc(100dvh - 64px);
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #3c464d transparent;
+    }
+    nav h3 {
+      margin: 13px 11px 6px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+    button,
+    select {
+      border: none;
+      color: #c1cbce;
+      cursor: pointer;
+      background: transparent;
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    button:hover {
+      background: #283238;
+      color: white;
+    }
+    button.on {
+      color: var(--mint);
+      background: #273f3b;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--mint);
+    }
+    nav button {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      width: 100%;
+      padding: 6px 10px;
+      margin-bottom: 2px;
+      font-size: 14px;
+    }
+    nav img {
+      width: 32px;
+      height: 32px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    nav button small {
+      margin-left: auto;
+      font:
+        11px ui-monospace,
+        monospace;
+      color: #94a2aa;
+    }
+    nav .on small {
+      color: var(--mint);
+    }
+    article {
+      flex: 1;
+      padding: 25px clamp(17px, 2.45vw, 46px);
+      min-width: 0;
+    }
+    h1,
+    h2,
+    h4,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 25px;
+      font-weight: 580;
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 550;
+    }
+    p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .sub {
+      font:
+        11px/1.6 ui-monospace,
+        monospace;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .tog {
+      padding: 4px;
+      border-radius: 10px;
+      gap: 2px;
+      background: #090e11;
+    }
+    .tog button {
+      white-space: nowrap;
+    }
+    .tools {
+      margin: 17px 0;
+      flex-wrap: wrap;
+    }
+    .row {
+      flex-wrap: wrap;
+    }
+    #stage {
+      display: flex;
+      border-radius: 14px;
+      border: 1px solid #43494b;
+      overflow: hidden;
+      position: relative;
+      background: #262b2e;
+      isolation: isolate;
+    }
+    .pane {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+    }
+    .pane + .pane {
+      border-left: 2px solid #15191c;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: clamp(315px, 48vh, 680px);
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .badge,
+    .bar {
+      position: absolute;
+      left: 19px;
+      pointer-events: none;
+      font-weight: 500;
+      color: white;
+      text-shadow: 0 1px 6px #18141066;
+    }
+    .badge {
+      top: 15px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #17181990;
+      font-size: 13px;
+    }
+    .bar {
+      bottom: 17px;
+      font:
+        12px ui-monospace,
+        monospace;
+    }
+    .bar div {
+      border: 1px solid white;
+      border-top: 0;
+      height: 6px;
+      margin-top: 5px;
+      box-shadow: 0 1px 0 #15181a60;
+    }
+    .status {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      font-size: 12px;
+      color: #fff;
+      text-shadow: 0 1px 5px #0009;
+    }
+    .tab {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    select,
+    button.outline {
+      background: #1d2429;
+      border: 1px solid #394346;
+    }
+    label {
+      display: block;
+      color: #c6ced0;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--mint);
+      height: 4px;
+      margin: 12px 0 0;
+      cursor: pointer;
+      display: block;
+    }
+    output {
+      color: var(--mint);
+      font:
+        12px ui-monospace,
+        monospace;
+    }
+    aside {
+      width: 284px;
+      flex: none;
+      padding: 28px 21px;
+      background: #191e22;
+      border-left: 1px solid var(--line);
+    }
+    aside p {
+      margin: 8px 0 14px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 22px 0;
+    }
+    #channels {
+      display: flex;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    #channels a {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      color: #c1cccf;
+      text-align: center;
+    }
+    #channels img {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    #channels a:hover {
+      color: var(--mint);
+    }
+    #error {
+      color: #f8ad84;
+    }
+    .chip {
+      font:
+        12px ui-monospace,
+        monospace;
+      background: #273439;
+      border-radius: 4px;
+      padding: 4px 8px;
+      color: var(--mint);
+    }
+    #head {
+      align-items: end;
+    }
+    .hint {
+      line-height: 1.7;
+    }
+    #quick {
+      margin-top: 14px;
+      gap: 7px;
+    }
+    #quick button {
+      padding: 5px 13px;
+    }
+    .spacer {
+      height: 7px;
+    }
+    #quality {
+      font-size: 12px;
+    }
+    .path {
+      overflow-wrap: anywhere;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    #compareBar {
+      margin-top: 12px;
+    }
+    .primary {
+      background: var(--mint);
+      color: #162a24;
+      border: 0;
+      font-weight: 550;
+    }
+    .primary:hover {
+      background: #dbf7ed;
+      color: #132c24;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 1120px) {
+      nav {
+        width: 175px;
+        padding: 8px;
+      }
+      aside {
+        width: 228px;
+        padding: 20px 14px;
+      }
+      article {
+        padding: 20px 14px;
+      }
+      nav button {
+        gap: 8px;
+      }
+      .tog button {
+        padding: 7px 8px;
+        font-size: 12px;
+      }
+      .tools {
+        margin: 10px 0;
+        gap: 9px;
+      }
+      .row {
+        gap: 6px;
+      }
+      .tools .hint {
+        display: none;
+      }
+    }
+    @media (max-width: 880px) {
+      body {
+        overflow: auto;
+      }
+      header {
+        height: 52px;
+        padding: 0 14px;
+      }
+      header span {
+        display: none;
+      }
+      header strong {
+        font-size: 12px;
+      }
+      header a {
+        font-size: 12px;
+      }
+      main {
+        display: block;
+      }
+      nav {
+        display: flex;
+        overflow: auto;
+        width: 100%;
+        height: auto;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: 7px;
+      }
+      nav h3,
+      nav button small {
+        display: none;
+      }
+      nav button {
+        width: auto;
+        flex: none;
+        font-size: 13px;
+      }
+      nav img {
+        width: 24px;
+        height: 24px;
+      }
+      article {
+        padding: 12px 13px;
+      }
+      aside {
+        width: auto;
+        padding: 18px;
+        border: 0;
+      }
+      #channels a {
+        max-width: 116px;
+      }
+      canvas {
+        height: clamp(230px, 35vh, 460px);
+      }
+      h1 {
+        font-size: 21px;
+      }
+      .tools .tog {
+        max-width: 100%;
+        overflow: auto;
+      }
+      #quick {
+        margin: 0;
+      }
+      #stage .badge {
+        left: 8px;
+        top: 9px;
+        padding: 4px 7px;
+      }
+      .bar {
+        left: 10px;
+      }
+      #quality {
+        font-size: 11px;
+      }
+      .sub {
+        font-size: 10px;
+      }
+      #head {
+        align-items: center;
+      }
+      .tools button {
+        padding: 6px 9px;
+      }
+      .tools #mode {
+        width: 100%;
+        justify-content: space-around;
+      }
+      .status {
+        bottom: 8px;
+        right: 9px;
+        font-size: 10px;
+      }
+      .brand {
+        gap: 6px;
+      }
+      .bar {
+        bottom: 28px;
+      }
+      #quick button {
+        padding: 5px 9px;
+      }
+      #stage {
+        border-radius: 9px;
+      }
+    }
+
+    :lang(en) #panel button {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding-inline: 5px;
+    }
+    :lang(en) #tabs button {
+      padding-inline: 0;
+      font-size: 11px;
+    }
+    :lang(en) #focusParts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    :lang(en) #lights button {
+      padding-inline: 5px;
+      font-size: 12px;
+    }
+    #language {
+      font: 600 12px system-ui;
+      color: var(--mint, #b6e6d6);
+      padding: 5px;
+    }
+    @media (max-width: 700px) {
+      :lang(en) #tabs button {
+        font-size: 10px;
+      }
+      :lang(en) #variant button {
+        padding-inline: 5px;
+      }
+    }
+    @media (max-width: 360px) {
+      .group #brand {
+        display: none;
+      }
+      .right #shotNow {
+        padding-inline: 1px;
+      }
+    }
+  </style>
+  <header>
+    <div class="brand">
+      <svg
+        viewBox="0 0 32 32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+      >
+        <ellipse cx="16" cy="16" rx="8" ry="14" transform="rotate(45 16 16)" />
+        <ellipse cx="16" cy="16" rx="8" ry="14" transform="rotate(-45 16 16)" />
+        <circle cx="16" cy="16" r="2" fill="currentColor" /></svg
+      ><strong>ETERNA</strong><span>人体材质库</span>
+    </div>
+    <button id="language" aria-label="English / 简体中文">EN</button
+    ><a href="index.html" id="builder">在 Bethany 上查看 ↗</a>
+  </header>
+  <main>
+    <nav aria-label="部位" id="nav"></nav>
+    <article>
+      <div class="row" id="head">
+        <div>
+          <div id="group" class="sub"></div>
+          <h1 id="title">人体材质</h1>
+        </div>
+        <div class="tab">
+          <button class="outline" id="compare">双区对比</button
+          ><button id="home" class="outline">复位</button>
+        </div>
+      </div>
+      <div class="tools">
+        <div id="mode" class="tog">
+          <button>光照合成</button><button>基础色</button><button>法线</button
+          ><button>粗糙度</button>
+        </div>
+        <div id="form" class="tog">
+          <button>平面</button><button>弧面</button><button>拼缝</button>
+        </div>
+      </div>
+      <div id="stage">
+        <div class="pane">
+          <canvas id="left"></canvas>
+          <div class="badge"></div>
+          <div class="bar">
+            5 mm
+            <div></div>
+          </div>
+          <div class="status"></div>
+        </div>
+        <div class="pane" hidden>
+          <canvas id="right"></canvas>
+          <div class="badge"></div>
+          <div class="bar">
+            5 mm
+            <div></div>
+          </div>
+          <div class="status"></div>
+        </div>
+      </div>
+      <p id="error"></p>
+      <div class="row" id="compareBar" hidden>
+        <label style="margin: 0">右侧对照　<select id="other"></select></label>
+        <p>同步光向与毫米比例</p>
+      </div>
+      <div class="row" id="quick">
+        <div class="tog" id="setup">
+          <button>柔光</button><button>侧光</button><button>掠射光</button>
+        </div>
+        <div class="tab">
+          <button id="minus" aria-label="缩小">－</button
+          ><b id="mm" class="chip"></b
+          ><button id="plus" aria-label="放大">＋</button>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <p class="hint">
+        拖动画面改变光向，滚轮缩放。切换部位时保持同一观察尺度。
+      </p>
+      <hr />
+      <h2 id="notes"></h2>
+      <p class="hint" style="margin-top: 6px" id="note"></p>
+    </article>
+    <aside>
+      <div class="row">
+        <h2>表面层</h2>
+        <button id="undo">恢复</button>
+      </div>
+      <p>只影响合成预览，原始通道保持不变。</p>
+      <div id="sliders"></div>
+      <hr />
+      <h2 id="files">原始通道</h2>
+      <p id="download"></p>
+      <div id="channels"></div>
+      <hr />
+      <div class="row">
+        <h2>贴图来源</h2>
+        <span class="chip" id="count"></span>
+      </div>
+      <p id="source"></p>
+      <p class="path" id="path"></p>
+    </aside>
+  </main>
+  <script src="./regions.js"></script>
+  <script src="atlas.js"></script>
+  <script src="./language.js"></script>
+</html>
