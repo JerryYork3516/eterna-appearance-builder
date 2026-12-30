@@ -1,0 +1,19 @@
+name: Feature proposal
+description: Explain what a creator needs
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Public report. Use synthetic examples. Omit credentials, personal data and private projects.
+  - type: textarea
+    id: context
+    attributes:
+      label: Creator workflow
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Smallest useful change and acceptance check
+    validations:
+      required: true

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f9f5" />
+    <meta
+      name="description"
+      content="Edit an illustrated portrait in your browser. Choose a starting look, adjust features and colors, and save a portable JSON file."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Eterna</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="mark.svg" alt="" />Eterna</div>
+      <span id="title"></span>
+      <div class="actions">
+        <button id="undo"></button><button id="redo"></button>
+        <label id="language"
+          ><span></span
+          ><select id="locale"></select
+        ></label>
+        <button id="open"></button
+        ><input id="file" type="file" accept=".json,application/json" hidden />
+        <button id="save"></button>
+      </div>
+    </header>
+    <main>
+      <section id="stage">
+        <div id="art" role="img"></div>
+        <div id="stamp">
+          <span id="num"></span>
+          <h1 dir="ltr"></h1>
+        </div>
+        <div id="tools">
+          <button id="compare"></button><button id="zoom"></button>
+        </div>
+        <div id="hint"></div>
+      </section>
+      <aside>
+        <div id="modes">
+          <button id="creator"></button><button id="designer"></button>
+        </div>
+        <div class="row">
+          <h2 id="presets-title"></h2>
+          <button id="reset"></button>
+        </div>
+        <div id="presets"></div>
+        <div id="colors"></div>
+        <div id="sliders"></div>
+        <output id="edits" aria-live="polite"></output>
+      </aside>
+    </main>
+    <div id="note" role="status"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

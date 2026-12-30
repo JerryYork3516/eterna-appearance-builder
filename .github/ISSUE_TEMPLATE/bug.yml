@@ -1,0 +1,19 @@
+name: Bug report
+description: Report an unexpected result
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Public report. Use synthetic examples. Omit credentials, personal data and private projects.
+  - type: textarea
+    id: context
+    attributes:
+      label: Steps, browser and language
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected result and observed result
+    validations:
+      required: true

@@ -1,0 +1,13 @@
+title: "Portrait study · "
+body:
+  - type: textarea
+    id: artwork
+    attributes:
+      label: Original work
+      description: Share a screenshot you have permission to publish. Do not include real identity data.
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Starting preset, controls and feedback requested

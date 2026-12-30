@@ -1,0 +1,19 @@
+name: Portrait showcase
+description: Share an original portrait
+labels: ["artwork"]
+body:
+  - type: markdown
+    attributes:
+      value: Public report. Use synthetic examples. Omit credentials, personal data and private projects.
+  - type: textarea
+    id: context
+    attributes:
+      label: Preset, adjustments and screenshot
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Source, permission to share and feedback wanted
+    validations:
+      required: true
