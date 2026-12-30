@@ -18,6 +18,11 @@ try {
   });
   page.setDefaultTimeout(25000);
   const errors = [];
+  const assets = [];
+  page.on("request", (r) => {
+    const path = new URL(r.url()).pathname;
+    if (path.includes("/actor/") || path.includes("/maps/")) assets.push(path);
+  });
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push([r.status(), r.url()]);
@@ -25,12 +30,22 @@ try {
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text().slice(0, 180));
   });
-  await page.route("**/*", (route) => {
-    const u = route.request().url();
-    if (!/^https?:/.test(u) || u.startsWith(url.href)) return route.continue();
-    errors.push("Off-site " + u);
-    return route.abort();
-  });
+  // Routing disables the browser cache. Keep it in CI to deny external
+  // requests. For hosted smoke checks observe the same origin constraint
+  // while allowing a normal back-and-forth visit to reuse model packets.
+  if (host)
+    await page.route("**/*", (route) => {
+      const u = route.request().url();
+      if (!/^https?:/.test(u) || u.startsWith(url.href))
+        return route.continue();
+      errors.push("Off-site " + u);
+      return route.abort();
+    });
+  else
+    page.on("request", (req) => {
+      if (/^https?:/.test(req.url()) && !req.url().startsWith(url.href))
+        errors.push("Off-site " + req.url());
+    });
   await mkdir("artifacts", { recursive: true });
   const choose = (id, i) =>
     page
@@ -58,10 +73,20 @@ try {
           new Uint8Array(await crypto.subtle.digest("SHA-256", a)),
         ).join(".");
       });
-  await page.goto(url.href, { timeout: 90000, waitUntil: "domcontentloaded" });
+  await page.goto(url.href, {
+    timeout: 90000,
+    waitUntil: "domcontentloaded",
+  });
   await page.waitForFunction(() => !!window.eterna?.record, undefined, {
     timeout: 90000,
   });
+  assert.equal(assets.filter((x) => x.includes("/actor/")).length, 12);
+  assert.equal(assets.filter((x) => x.includes("/maps/")).length, 44);
+  assert.equal(
+    new Set(assets).size,
+    assets.length,
+    "No duplicate first-load requests",
+  );
   const initial = await read();
   assert.equal(initial.schema, "eterna.studio04/Bethany");
   assert.equal(initial.residentId, "bethany");
@@ -191,7 +216,8 @@ try {
   await page.screenshot({ path: "artifacts/studio-mobile.png" });
   await page.setViewportSize({ width: 1176, height: 770 });
   await page.click('header a[href="gallery.html"]');
-  await page.waitForSelector("#compare");
+  await page.waitForSelector('main[aria-busy="false"] #nav button');
+  assert.equal(await page.locator("#compare").isEnabled(), true);
   await page.click("#compare");
   assert.equal(await page.locator("#nav button").count(), 19);
   await page.waitForFunction(() =>

@@ -1,3 +1,16 @@
+const faceKeys = [
+  "cheek",
+  "nose",
+  "eye",
+  "lips",
+  "ear",
+  "neck",
+  "scalp",
+  "forehead",
+];
+const bodyKeys = ["neck", "forearm", "hand_back", "palm"];
+export const regions = [...new Set([...faceKeys, ...bodyKeys])];
+
 export function mount(M) {
   if (M.three.REVISION !== "181") throw Error("Three r181 required");
   M["zones"] = (() => {
@@ -101,18 +114,7 @@ export function mount(M) {
     const { faceZone } = M["zones"];
     // Object-space coordinates and weights are sampled once on the rest mesh.
     // Deformation changes positions, not the material address.
-    const faceKeys = [
-      "cheek",
-      "nose",
-      "eye",
-      "lips",
-      "ear",
-      "neck",
-      "scalp",
-      "forehead",
-    ];
-    const bodyKeys = ["neck", "forearm", "hand_back", "palm"];
-    const keys = [...new Set([...faceKeys, ...bodyKeys])];
+    const keys = regions;
     const clamp = (t) => Math.max(0, Math.min(1, t));
     async function layers(T, sets) {
       const lib = window.regional;
@@ -129,15 +131,11 @@ export function mount(M) {
       for (const [i, key] of keys.entries()) {
         const entry = lib[key];
         if (!entry) throw Error("缺少分区 " + key);
-        const [c, n, r] = await Promise.all(
-          entry.maps.map(async (url) => {
-            let im = new Image();
-            im.src = url;
-            await im.decode();
-            ctx.drawImage(im, 0, 0);
-            return ctx.getImageData(0, 0, size, size).data;
-          }),
-        );
+        const [c, n, r] = entry.maps.map((url) => {
+          const im = M.textures.get(url);
+          ctx.drawImage(im, 0, 0);
+          return ctx.getImageData(0, 0, size, size).data;
+        });
         const total = [0, 0, 0, 0];
         na.set(n, i * pixels * 4);
         for (let k = 0; k < pixels; k++) {
@@ -2406,18 +2404,14 @@ vec3 epReflection(IncidentLight light, vec3 n, vec3 viewDir) {
       scene.add(head);
       head.add(...sets);
       const tex = {};
-      await Promise.all(
-        Object.entries(data.maps).map(async ([k, url]) => {
-          const img = new Image();
-          img.src = url;
-          await img.decode();
-          let t = (tex[k] = new T.Texture(img));
-          if (/Color|BareP1|Iris/.test(k)) t.colorSpace = T.SRGBColorSpace;
-          if (k.startsWith("Linen")) t.wrapS = t.wrapT = T.RepeatWrapping;
-          t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
-          t.needsUpdate = true;
-        }),
-      );
+      for (const [k, url] of Object.entries(data.maps)) {
+        const img = M.textures.get(url);
+        let t = (tex[k] = new T.Texture(img));
+        if (/Color|BareP1|Iris/.test(k)) t.colorSpace = T.SRGBColorSpace;
+        if (k.startsWith("Linen")) t.wrapS = t.wrapT = T.RepeatWrapping;
+        t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
+        t.needsUpdate = true;
+      }
       const mk = (o) =>
         new T.MeshPhysicalMaterial({
           vertexColors: true,
@@ -2608,6 +2602,7 @@ vec3 epReflection(IncidentLight light, vec3 n, vec3 viewDir) {
       const faces = sets.map((group) => installFace(T, group)),
         bodyRig = installBody(T, sets[1]);
       const anatomy = await layers(T, sets);
+      M.textures.clear();
       const hair = sets[0].getObjectByName("hair");
       const lamps = lights(r, scene, head);
       const polish = installPortrait(T, {

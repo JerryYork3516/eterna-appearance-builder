@@ -300,6 +300,7 @@ function start() {
     if (compare) views[1].display(second);
     draw();
   };
+  $("compare").disabled = false;
   buttons("mode", (i) => (mode = i));
   buttons("form", (i) => (form = i));
   buttons("setup", (i) => {
@@ -356,6 +357,9 @@ function start() {
 }
 try {
   start();
+  document.querySelector("main").removeAttribute("inert");
+  document.querySelector("main").setAttribute("aria-busy", "false");
+  $("error").textContent = "";
 } catch (e) {
   $("error").textContent = "预览未加载　" + e.message;
   console.error(e);
