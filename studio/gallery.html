@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>Eterna · 人体材质库</title>
+  /><link rel="icon" href="mark.svg" /><title>Eterna · 人体材质库</title>
   <style>
     * {
       box-sizing: border-box;
@@ -559,7 +559,7 @@
     <button id="language" aria-label="English / 简体中文">EN</button
     ><a href="index.html" id="builder">在 Bethany 上查看 ↗</a>
   </header>
-  <main>
+  <main inert aria-busy="true">
     <nav aria-label="部位" id="nav"></nav>
     <article>
       <div class="row" id="head">
@@ -568,7 +568,7 @@
           <h1 id="title">人体材质</h1>
         </div>
         <div class="tab">
-          <button class="outline" id="compare">双区对比</button
+          <button class="outline" id="compare" disabled>双区对比</button
           ><button id="home" class="outline">复位</button>
         </div>
       </div>
@@ -601,7 +601,7 @@
           <div class="status"></div>
         </div>
       </div>
-      <p id="error"></p>
+      <p id="error" role="status">载入中…</p>
       <div class="row" id="compareBar" hidden>
         <label style="margin: 0">右侧对照　<select id="other"></select></label>
         <p>同步光向与毫米比例</p>

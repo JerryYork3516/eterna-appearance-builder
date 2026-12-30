@@ -1,6 +1,6 @@
 import * as three from "./three.module.min.js";
 import { unzlibSync, zlibSync } from "./fflate.js";
-import { mount } from "./studio.js";
+import { mount, regions } from "./studio.js";
 import "./regions.js";
 const status = document.querySelector("#status");
 const names = [
@@ -17,13 +17,52 @@ const names = [
   "curl2",
   "curl3",
 ];
-let done = 0;
-async function part(name) {
-  const response = await fetch("./actor/" + name + ".json");
-  if (!response.ok) throw Error(name + " " + response.status);
-  const data = await response.json();
-  status.textContent = "Bethany Morgan　" + ++done + " / " + names.length;
-  return data;
+// Texture tiles do not depend on geometry. Stream both together with a
+// bounded queue, sharing the neck maps between the head and body.
+async function load(maps) {
+  const urls = new Set([
+    ...Object.values(maps),
+    ...regions.flatMap((id) => window.regional[id].maps),
+  ]);
+  const textures = new Map(),
+    packets = [];
+  const jobs = [...names, ...urls];
+  const total = jobs.length;
+  let done = 0,
+    failed = false;
+  async function request(key) {
+    if (urls.has(key)) {
+      const im = new Image();
+      im.src = key;
+      await im.decode();
+      textures.set(key, im);
+    } else {
+      const response = await fetch("./actor/" + key + ".json");
+      if (!response.ok) throw Error(key + " " + response.status);
+      packets[names.indexOf(key)] = await response.json();
+    }
+  }
+  async function worker() {
+    while (!failed && jobs.length) {
+      const key = jobs.shift();
+      try {
+        await request(key);
+      } catch {
+        if (failed) return;
+        await new Promise((r) => setTimeout(r, 700));
+        try {
+          await request(key);
+        } catch (e) {
+          failed = true;
+          throw Error(key + " · " + e.message);
+        }
+      }
+      if (!failed)
+        status.textContent = "Bethany Morgan　" + ++done + " / " + total;
+    }
+  }
+  await Promise.all(Array.from({ length: 8 }, worker));
+  return { packets, textures };
 }
 // Curves are interleaved across four packets. Restore the original order so
 // per-strand variation, pick positions and deterministic grooming agree.
@@ -81,8 +120,6 @@ try {
       "需要 WebGL 2，请启用浏览器硬件加速。Enable WebGL 2 to view the studio.",
     );
   }
-  const [look, Neutral, body, cloth, collar, p0, p1, p2, ...hair] =
-    await Promise.all(names.map(part));
   const mapNames = {
     FaceBareP1: "pigment",
     FaceNormal: "relief",
@@ -102,6 +139,8 @@ try {
   const maps = Object.fromEntries(
     Object.entries(mapNames).map(([k, x]) => [k, "./maps/" + x + ".webp"]),
   );
+  const { packets, textures } = await load(maps);
+  const [look, Neutral, body, cloth, collar, p0, p1, p2, ...hair] = packets;
   const layers = [
     ["roots", 0.64, [0.42, 0.35, 0.31], 0.035],
     ["foundation", 0.52, [1.055, 1.06, 1.045], 0.068],
@@ -119,12 +158,15 @@ try {
     maps,
   };
   window.eternaBody = { ...body, poses: [p0, p1, p2] };
-  mount({ three, fflate: { unzlibSync, zlibSync } });
+  mount({ three, textures, fflate: { unzlibSync, zlibSync } });
 } catch (e) {
   status.textContent = "Bethany · " + e.message;
   const fallback = document.createElement("a");
   fallback.href = "portrait.html";
   fallback.textContent = " 2D editor ↗";
-  status.append(fallback);
+  const retry = document.createElement("button");
+  retry.textContent = "重试 / Retry";
+  retry.onclick = () => location.reload();
+  status.append(retry, fallback);
   console.error(e);
 }
