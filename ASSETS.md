@@ -8,6 +8,7 @@ The MIT license in this repository covers original editor code, documentation an
 | `docs/studio*.png` | Actual browser captures of the public editor and web character | Same character scope as above |
 | `studio/maps/Linen*.webp` | [Poly Haven Rough Linen](https://polyhaven.com/a/rough_linen), converted to WebP | [CC0](https://polyhaven.com/license) |
 | Other WebP maps | Synthetic pigmentation, relief, roughness, cosmetics, iris, root masks and 19 procedural tiles created for this editor | Project-generated demo materials. No research scans or photographs. Region sizes are illustrative. |
+| Pip fixture and generated test data | Original synthetic clothed bust, rig and procedural scalar grids from `resident/fixture.mjs`. No scans or third-party character inputs. | MIT with the source code. |
 | Studio code | Eterna web editor with third-party notices retained from the original implementation | Original code MIT. Retain the [Humanoit MIT notice](studio/humanoit-license.txt). |
 | `three` and `fflate` | [Three.js](https://github.com/mrdoob/three.js) and [fflate](https://github.com/101arrowz/fflate) from locked npm packages | Both MIT. The build includes their licenses alongside the modules. |
 | Illustrated editor, four SVG presets, mark, icons, `docs/editor.png` and `docs/mobile.png` | Original artwork and code created for JerryYork3516 with AI assistance | MIT for original artwork and code. No brand endorsement. |

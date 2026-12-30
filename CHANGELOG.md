@@ -2,6 +2,7 @@
 
 ## 0.2.0
 
+- [Local source archive](docs/resident-archive.md) with pinned recipes, tiered texture previews and optional Pip reconstruction in Blender. 新增本地母版、分级预览、版本化配方和原创测试居民的还原检查。
 - Studio 04 is the default. Edit Bethany's WebGL portrait, curls, clothes and full-body forms. 首页默认打开 Bethany 三维编辑器。
 - 19 procedural material regions, three poses and four inspection modes. 19 个程序纹理分区、三种测试姿势、四种观察模式。
 - Local parameter preview and Bethany JSON round trip. No production project is required. 提供本地试调、存档与恢复。

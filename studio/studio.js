@@ -3916,6 +3916,7 @@ vec3 epReflection(IncidentLight light, vec3 n, vec3 viewDir) {
         return record();
       }
       Object.assign(window.eterna, {
+        createRecipe: (binding) => M.recipe(binding, record()),
         record,
         restore,
         accept,
