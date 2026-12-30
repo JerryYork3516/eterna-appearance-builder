@@ -1,3 +1,4 @@
+import { recipe, type Binding } from "./resident.js";
 import {
   presets,
   historyOf,
@@ -23,6 +24,12 @@ const button = (id: string) => get<HTMLButtonElement>(id);
 const locale = get<HTMLSelectElement>("locale"),
   art = get("art"),
   history = historyOf(presets[0]);
+Object.assign(window, {
+  eterna: {
+    createRecipe: (binding: Binding) =>
+      recipe(binding, JSON.parse(encode(history.value))),
+  },
+});
 let lang: Locale = "en",
   saved = "",
   designer = false,

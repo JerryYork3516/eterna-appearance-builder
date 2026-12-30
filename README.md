@@ -14,6 +14,10 @@ Studio 04 opens on Bethany Morgan, a fictional 43-year-old resident. Drag her fe
 4. Under **AI edits**, paste `{"changes":{"hairCurl":25,"cornerY":8}}`. Preview it, then choose **Keep** or **Discard**. This is a local parameter editor. It does not call an AI service.
 5. **Save** writes a local `Bethany.json`. Choose **Open** to restore it. Save before reloading or leaving the editor. The language switch keeps your edits. Returning through the Materials link can restore the current look in the same tab.
 
+## Preserve source data
+
+Run `npm run demo:archive` after dependency installation to compare exports from 1K and 4K previews of Pip, an original test resident. The [archive guide](docs/resident-archive.md) includes the recipe API, verification and optional Blender check. The web editor saves parameters. The source archive runs locally.
+
 ## What ships
 
 The browser downloads the public display geometry, resampled hair, clothing and pose data. The public skin, eyes and regional textures are procedural and differ from the production look. The portrait and body are separate previews. Muscle controls deform the surface. The shirt and curls do not run a physics simulation. **P1 JSON** exports parameters only. Production files, research scans, voices and private services stay outside the release.

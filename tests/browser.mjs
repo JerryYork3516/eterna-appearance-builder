@@ -1,3 +1,4 @@
+import { capture } from "./capture.mjs";
 import { chromium } from "playwright";
 import { strict as assert } from "node:assert";
 import { readFile, mkdir } from "node:fs/promises";
@@ -123,6 +124,8 @@ try {
     "restored JSON must match the original file",
   );
   await page.click("#creator");
+  const stored = await capture(page, "illustration");
+  assert.deepEqual(stored.appearance, JSON.parse(file.toString()));
   for (const [width, height] of [
     [1360, 840],
     [390, 844],
@@ -132,6 +135,7 @@ try {
     for (const locale of Object.keys(messages)) {
       await page.selectOption("#locale", locale);
       await page.click("#designer");
+      assert.deepEqual(await capture(page, "illustration"), stored);
       assert.equal(
         await page.getAttribute("html", "dir"),
         locale === "ar" ? "rtl" : "ltr",

@@ -1,3 +1,4 @@
+import { capture } from "./capture.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
@@ -195,12 +196,15 @@ try {
     );
     assert.deepEqual(await read(), final);
   }
+  const stored = await capture(page, "bethany");
+  assert.deepEqual(stored.appearance, final);
   await page.click("#language");
   assert.equal(await page.locator("#points").innerText(), "Show points");
   assert.deepEqual(await read(), final);
   await page.click("#language");
   assert.equal(await page.locator("#points").innerText(), "显示调节点");
   assert.deepEqual(await read(), final);
+  assert.deepEqual(await capture(page, "bethany"), stored);
   await page.click("#shotNow");
   await page.waitForSelector("dialog[open] #package04");
   await page.click("#closeHD");

@@ -1,3 +1,4 @@
+import { recipe } from "./resident.js";
 import * as three from "./three.module.min.js";
 import { unzlibSync, zlibSync } from "./fflate.js";
 import { mount, regions } from "./studio.js";
@@ -158,7 +159,7 @@ try {
     maps,
   };
   window.eternaBody = { ...body, poses: [p0, p1, p2] };
-  mount({ three, textures, fflate: { unzlibSync, zlibSync } });
+  mount({ recipe, three, textures, fflate: { unzlibSync, zlibSync } });
 } catch (e) {
   status.textContent = "Bethany · " + e.message;
   const fallback = document.createElement("a");

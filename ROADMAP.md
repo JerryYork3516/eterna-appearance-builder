@@ -4,6 +4,8 @@
 
 **0.2** · Studio 04 and the interactive Bethany web model, procedural skin and a 19-region material viewer. 居民构建器、Bethany 三维模型、程序皮肤与材质查看器。
 
+**Local prototype / 本地原型** · [Pip archive and Blender reconstruction](docs/resident-archive.md). 已提供独立的本地配方与还原样例。
+
 **Next candidates / 近期候选**
 
 - Expand Studio language coverage, improve skin appearance and test more mobile GPUs. 补充三维版语言、改进肤质并实测更多移动设备。
