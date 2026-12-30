@@ -25,10 +25,35 @@ try {
   await mkdir("artifacts", { recursive: true });
   const shot = async (file) =>
     page.screenshot({ path: "artifacts/" + file + ".png", fullPage: true });
-  const art = () =>
-    page.locator("#art svg").screenshot({
-      style: "#hint,#note,#stamp,#tools{visibility:hidden!important}",
-    });
+  // Rasterize the actual mounted SVG at native resolution. This avoids including
+  // transient overlays and viewport-dependent clipping in the pixel comparison.
+  const art = async () =>
+    Buffer.from(
+      await page.locator("#art svg").evaluate(async (svg) => {
+        const image = new Image(560, 620);
+        const blob = new Blob([new XMLSerializer().serializeToString(svg)], {
+          type: "image/svg+xml",
+        });
+        const uri = URL.createObjectURL(blob);
+        try {
+          image.src = uri;
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = 560;
+          canvas.height = 620;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.drawImage(image, 0, 0, 560, 620);
+          const pixels = ctx.getImageData(0, 0, 560, 620).data;
+          if (pixels[4 * (280 + 560 * 250) + 3] === 0)
+            throw Error("Empty portrait");
+          return Array.from(
+            new Uint8Array(await crypto.subtle.digest("SHA-256", pixels)),
+          );
+        } finally {
+          URL.revokeObjectURL(uri);
+        }
+      }),
+    );
   await shot("desktop");
   const first = await art();
   const box = await page.locator("#art").boundingBox();
@@ -77,12 +102,26 @@ try {
   await upload(Buffer.from("{}"));
   await page.getByText(messages.en.invalid).waitFor();
   assert.ok(expected.equals(await art()));
+  assert.deepEqual(
+    await save(),
+    file,
+    "rejected file must preserve every setting",
+  );
   await page.click("#reset");
+  assert.ok(
+    !expected.equals(await art()),
+    "the reset must change the portrait",
+  );
   await upload(file);
   await page.waitForFunction(
     () => document.querySelector("#jaw").value === "19",
   );
   assert.ok(expected.equals(await art()));
+  assert.deepEqual(
+    await save(),
+    file,
+    "restored JSON must match the original file",
+  );
   await page.click("#creator");
   for (const [width, height] of [
     [1360, 840],
