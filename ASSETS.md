@@ -1,14 +1,18 @@
-# Provenance / 来源
+# Provenance / 资产来源
 
-| Item | Origin | Terms |
+The MIT license in this repository covers original editor code, documentation and the original vector examples. It does not grant rights to the Eterna brand or a blanket license to the Bethany character.
+
+| Item | Source | Scope |
 | --- | --- | --- |
-| Editor, portrait drawings, four preset recipes, icons and mark | Original TypeScript, SVG and CSS in this repository, authored with AI assistance for JerryYork3516 | MIT |
-| Interface strings, quick starts and documentation | Original drafts with AI assistance | MIT |
-| docs/editor.png and docs/mobile.png | Browser captures of this editor using its own vector art | MIT for original content |
-| System fonts | Drawn by the local browser, no font files included | Platform terms |
+| `studio/actor/*.json` | Bethany Morgan, an Eterna fictional character. Display meshes, clothing, eye and hair geometry, joint positions and pose fields prepared for this web editor. Geometry is quantized and strands are resampled. | The project owner authorized publication for this interactive web example. Browser users receive the files. No independent MIT grant to the character, likeness, geometry, hair, clothing or pose assets. Use your own assets for a separate character product or obtain permission. |
+| `docs/studio*.png` | Actual browser captures of the public editor and web character | Same character scope as above |
+| `studio/maps/Linen*.webp` | [Poly Haven Rough Linen](https://polyhaven.com/a/rough_linen), converted to WebP | [CC0](https://polyhaven.com/license) |
+| Other WebP maps | Synthetic pigmentation, relief, roughness, cosmetics, iris, root masks and 19 procedural tiles created for this editor | Project-generated demo materials. No research scans or photographs. Region sizes are illustrative. |
+| Studio code | Eterna web editor with third-party notices retained from the original implementation | Original code MIT. Retain the [Humanoit MIT notice](studio/humanoit-license.txt). |
+| `three` and `fflate` | [Three.js](https://github.com/mrdoob/three.js) and [fflate](https://github.com/101arrowz/fflate) from locked npm packages | Both MIT. The build includes their licenses alongside the modules. |
+| Illustrated editor, four SVG presets, mark, icons, `docs/editor.png` and `docs/mobile.png` | Original artwork and code created for JerryYork3516 with AI assistance | MIT for original artwork and code. No brand endorsement. |
+| Translations, guides and system fonts | AI-assisted drafts and local browser fonts | Original text MIT. Fonts are not bundled. |
 
-No source photography, scans, voice recordings, third-party character models or proprietary services are included. Code permission does not grant endorsement or exclusive rights in the Eterna name. Preserve notices when redistributing.
+Development dependencies include [TypeScript](https://github.com/microsoft/TypeScript) and [Playwright](https://github.com/microsoft/playwright) under Apache-2.0 and [Prettier](https://github.com/prettier/prettier) under MIT. CI references GitHub actions by commit.
 
-Development only, with exact package versions and integrity hashes in the lockfile. [TypeScript](https://github.com/microsoft/TypeScript) and [Playwright including playwright-core](https://github.com/microsoft/playwright) use Apache-2.0. [Prettier](https://github.com/prettier/prettier) uses MIT. CI references GitHub's official actions by commit. No runtime packages are bundled.
-
-本仓库的界面、预设、矢量绘图及文档由 AI 辅助原创。截图来自公开示例，字体调用本机资源。代码许可不代表品牌背书。外部模型、扫描和音视频素材未包含在发布包中。开发工具和第三方内容各自适用其许可。
+本仓库公开可交互的 Bethany 网页展示数据，浏览器可以保存这些文件。角色、模型和截图不随编辑器代码一并授予 MIT 许可。研究扫描、原始工程、录音、身份档案和私有服务均未包含。亚麻来自 Poly Haven，其他皮肤与眼部贴图为本示例程序生成。请保留第三方署名和许可。

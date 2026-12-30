@@ -26,3 +26,9 @@ For each PR, inspect the Actions summary for the current revision. The two requi
 - `appearance-check` runs the editor, language, layout and save-file checks. The review does not certify an asset's provenance or replace native-language proofreading.
 
 每次提交后重新核对差异、Actions 摘要和相应的 CodeQL 报告。change-review 拦截部分私有配置、原始媒体、异常文件和路径。标为 Inspect 的项目由维护者或授权助手结合主线复核，记录处理依据。appearance-check 验证编辑、语言、布局和存档。规则无法保证找出所有敏感信息，推送前仍须检查。禁止无人值守自动合并。
+
+## Studio 04 release checks / 三维版检查
+
+- Check the proposed web packets and image metadata locally, then verify each asset against [the provenance list](../ASSETS.md). Keep private generators, raw sources, captured audio, unrelated files and private service addresses outside both Git and the hosted build.
+- Run `npm run check` in a clean checkout with Node 24 and Chrome. Check Face, Body and Materials on the deployed version, including the same-tab return. Run `EAB_DEMO=https://jerryyork3516.github.io/eterna-appearance-builder/ npm run test:studio` for the online checks. The browser tests use a software GPU where necessary. They do not establish hardware performance or artistic quality.
+- 先核对模型包、图片元数据与来源，再提交。网页检查需覆盖面部、全身和材质库往返，代码检查不能替代实机查看。回退时按已验证提交整体恢复页面与配套数据。

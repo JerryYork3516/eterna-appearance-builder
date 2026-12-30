@@ -3,6 +3,9 @@ import { readFile } from "node:fs/promises";
 import { once } from "node:events";
 import { pathToFileURL } from "node:url";
 const mime = {
+  json: "application/json",
+  webp: "image/webp",
+  txt: "text/plain",
   html: "text/html",
   css: "text/css",
   js: "text/javascript",
@@ -13,11 +16,15 @@ export async function serve(port = 0) {
     const route = req.url.split("?")[0];
     const file = route === "/" ? "index.html" : route.slice(1);
     try {
-      if (!/^[a-z-]+\.(js|css|html|svg)$/.test(file))
+      if (
+        !/^(?:(?:actor|maps)\/)?[a-zA-Z0-9_-]+(?:\.[a-z]+)*\.(js|css|html|svg|txt|json|webp)$/.test(
+          file,
+        )
+      )
         throw Error("unavailable");
       const body = await readFile(new URL("../dist/" + file, import.meta.url));
       res.writeHead(200, {
-        "Content-Type": mime[file.split(".")[1]] + "; charset=utf-8",
+        "Content-Type": mime[file.split(".").at(-1)] + "; charset=utf-8",
         "X-Content-Type-Options": "nosniff",
         "Cache-Control": "no-store",
       });

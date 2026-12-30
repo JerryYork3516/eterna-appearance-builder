@@ -1,0 +1,32 @@
+window.regional = Object.fromEntries(
+  [
+    ["cheek", "面颊", 40],
+    ["forehead", "额头", 45],
+    ["nose", "鼻部", 26],
+    ["eye", "眼周", 28],
+    ["lips", "唇部", 23],
+    ["neck", "颈肩", 48],
+    ["torso", "躯干", 72],
+    ["upper_arm", "上臂", 60],
+    ["forearm", "前臂", 48],
+    ["hand_back", "手背", 40],
+    ["palm", "手掌", 38],
+    ["elbow_knee", "肘膝", 52],
+    ["thigh", "大腿", 68],
+    ["shin", "小腿", 60],
+    ["foot_top", "足背", 44],
+    ["sole", "足底", 42],
+    ["ear", "耳廓", 28],
+    ["scalp", "头皮", 42],
+    ["nail", "指甲", 14],
+  ].map(([id, name, mm]) => [
+    id,
+    {
+      id,
+      name,
+      mm,
+      note: name + " · 程序纹理，单块边长 " + mm + " mm。",
+      maps: [0, 1, 2].map((k) => "./maps/" + id + "-" + k + ".webp"),
+    },
+  ]),
+);

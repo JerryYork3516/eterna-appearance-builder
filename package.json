@@ -1,6 +1,6 @@
 {
   "name": "eterna-appearance-builder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,15 +10,20 @@
   "scripts": {
     "build": "tsc && node scripts/copy.mjs",
     "start": "npm run build && node scripts/serve.mjs",
-    "lint": "prettier --check app scripts tests/*.mjs package.json tsconfig.json .github/workflows",
+    "lint": "prettier --check app scripts studio/*.js studio/*.html tests/*.mjs package.json tsconfig.json .github/workflows",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/core.test.mjs",
     "test:browser": "node tests/browser.mjs",
-    "check": "npm run lint && npm run typecheck && npm run build && npm test && npm run test:browser"
+    "check": "npm run lint && npm run typecheck && npm run build && npm test && npm run test:browser && npm run test:studio",
+    "test:studio": "node tests/studio.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1",
     "prettier": "3.6.2",
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "three": "0.181.2"
   }
 }
