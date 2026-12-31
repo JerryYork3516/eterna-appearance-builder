@@ -1,3 +1,4 @@
+import { presented } from "./present.mjs";
 import assert from "node:assert/strict";
 import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
@@ -68,7 +69,9 @@ try {
     (n) => window.eterna.motion().frames > n,
     before.idle,
   );
+  await presented(page);
   await page.click("#play");
+  await presented(page);
   assert.equal(
     await page.evaluate(() => window.eterna.motion().playing),
     false,
@@ -88,10 +91,12 @@ try {
     turned.cam.span,
   );
   assert.deepEqual((await sample()).record, before.record);
+  await presented(page);
   await page.click("#all");
   const settle = async () => {
     await page.waitForFunction(() => window.eterna.inspect().tab === "姿势");
     await page.waitForTimeout(750);
+    await presented(page);
   };
   await settle();
   await snap("standing");
