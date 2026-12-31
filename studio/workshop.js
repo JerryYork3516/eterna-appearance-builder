@@ -1,3 +1,5 @@
+import { bindSkinFiles } from "./skin-files.js";
+import { imageURL } from "./assets.js";
 import "./workshop-details.js";
 import "./workshop-skin.js";
 import { workshopRig } from "./workshop-rig.js";
@@ -1109,12 +1111,13 @@ export async function openWorkshop(M) {
   // The unedited resident has eight fixed cards captured from this same
   // editor. They are confined to the small preset buttons. A custom look
   // (including a different light or seed) always uses the live renderer.
+  let customSkin = false;
   const cardImages = new Map();
   const cardCache = new Map();
   function presetsForBase() {
     const kind =
       area === "气色" ? "look" : area === "站姿与坐姿" ? "pose" : null;
-    if (!kind || check || tiles.length !== 4) return null;
+    if (customSkin || !kind || check || tiles.length !== 4) return null;
     const input = { ...s };
     if (kind === "pose" || input.previewPose === "relaxed")
       delete input.previewPose;
@@ -1128,7 +1131,7 @@ export async function openWorkshop(M) {
         const file = "./maps/card-" + kind + i + ".webp";
         if (!cardImages.has(file)) {
           const image = new Image();
-          image.src = file;
+          image.src = imageURL(file);
           cardImages.set(file, image);
         }
         const image = cardImages.get(file);
@@ -1217,7 +1220,7 @@ export async function openWorkshop(M) {
       button($("lights"), n, () => set({ ...s, lamp: i }), s.lamp === i),
     );
     $("mode").textContent = pro ? "返回创作" : "专业模式";
-    $("name").lastElementChild.textContent = check
+    $("stateLabel").textContent = check
       ? "体态检查 · 仅预览"
       : visible(s).model && !window.dressed
         ? "P1 · 发衣尚未接入"
@@ -1410,7 +1413,12 @@ export async function openWorkshop(M) {
       if (compare) hold(false);
     };
     document.onkeydown = (e) => {
-      if (e.target.matches("input,textarea") || $("edit").open) return;
+      if (
+        e.target.matches("input,textarea") ||
+        $("edit").open ||
+        $("library").open
+      )
+        return;
       if (e.code === "Space") {
         e.preventDefault();
         hold(true);
@@ -1477,6 +1485,12 @@ export async function openWorkshop(M) {
       names[h.y] = h.label + "上下";
     }
     for (const h of api.bodyRig.handles) names[h.id] = h.label;
+    bindSkinFiles(api, (custom) => {
+      customSkin = custom;
+      cardCache.clear();
+      draw();
+      thumbs();
+    });
     live = studioClock();
     bind();
     stateButtons();

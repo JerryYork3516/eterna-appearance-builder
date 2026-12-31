@@ -30,3 +30,38 @@ test("web build pins each preview exactly once and matches source bytes", async 
     }
   }
 });
+
+test("default workshop and portable file share one preview set and shell", async () => {
+  const [html, alias, page, manifest] = await Promise.all(
+    [
+      "index.html",
+      "workshop.html",
+      "Bethany.html",
+      "preview-manifest.json",
+    ].map((name) => readFile("dist/" + name, "utf8")),
+  );
+  assert.equal(html, alias);
+  assert.ok(html.includes("data-workshop"));
+  assert.ok(page.includes("data-workshop"));
+  const start = '<script type="application/json" id="workshop-files">';
+  const i = page.indexOf(start);
+  assert.ok(i >= 0);
+  const data = JSON.parse(
+    page.slice(i + start.length, page.indexOf("</script>", i)),
+  );
+  const { files } = JSON.parse(manifest);
+  assert.equal(Object.keys(data).length, files.length);
+  for (const { path, sha256 } of files) {
+    const value = data["./" + path];
+    const bytes = path.startsWith("actor/")
+      ? Buffer.from(value)
+      : Buffer.from(value.split(",")[1], "base64");
+    assert.equal(
+      createHash("sha256").update(bytes).digest("hex"),
+      sha256,
+      path,
+    );
+  }
+  assert.ok(page.includes('<script type="importmap">'));
+  assert.ok(!page.includes('<script type="module" src='));
+});

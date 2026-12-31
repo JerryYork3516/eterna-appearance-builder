@@ -1,3 +1,4 @@
+import { imageURL } from "./assets.js";
 /* 03 r4 | full body rest-space detail. No changes to pose, garments, timing, camera or saved state. */
 (function (host) {
   "use strict";
@@ -118,7 +119,7 @@
     const channels = [];
     for (const url of zone.maps) {
       const im = new Image();
-      im.src = url;
+      im.src = imageURL(url);
       await im.decode();
       if (im.naturalWidth !== 512 || im.naturalHeight !== 512)
         throw Error("03 expected native 512 preview " + zone.id);

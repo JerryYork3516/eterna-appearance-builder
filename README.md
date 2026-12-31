@@ -1,6 +1,10 @@
 # Eterna Appearance Builder
 
-[Open the full-body workshop](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [Edit Bethany in 3D](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en) · [Compare materials](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=en&compare=neck) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md)
+[Open the full-body workshop](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [Classic editor](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=en) · [Compare materials](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=en&compare=neck) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md)
+
+**One workshop, online or offline.** The [homepage](https://jerryyork3516.github.io/eterna-appearance-builder/) opens the full-body editor. Choose **☰ → 下载离线工坊** and open `Bethany.html` in Chrome. The file includes the same model, textures, controls and wardrobe. Only the link to the classic editor needs a connection. Download a new copy after an update.
+
+**Optional local skin.** In either workshop, choose **☰ → 选择贴图**. Select six matching square maps from your device. Use `FaceBareP1`, `FaceBareRough`, `FaceNormal`, `BodyColorP1`, `BodyRough` and `BodyNormal` with JPG, PNG or WebP extensions. Use matching UVs, sRGB base colors and linear roughness and OpenGL normals. Files stay in this browser session. To reproduce the same look, open the same JSON and select the same maps again. **恢复内置** restores the built-in skin.
 
 The **workshop** preview uses a single dressed body throughout editing. Select 全身 for four poses, drag to turn, use Shift-drag to pan, scroll to zoom and double-click a point to focus. The lower-left button pauses idle motion. Reduced motion starts paused. The workshop UI is in Simplified Chinese. The classic editor is still available in English and Simplified Chinese.
 
@@ -8,9 +12,9 @@ Save your look before switching editors. The workshop reads classic Bethany JSON
 
 The 3D editor opens on Bethany Morgan, a fictional 43-year-old resident. Drag her features on the model, change the curls, test an expression and inspect the result in three lighting setups. The editor runs in the browser with WebGL 2. No account, paid software, API key or remote renderer is required.
 
-[![Bethany in the public WebGL editor, with the face controls open](docs/studio.png)](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en)
+[![Bethany in the public WebGL editor, with the face controls open](docs/studio.png)](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=en)
 
-## Try an edit
+## Try the classic editor
 
 1. Choose **Face → Show points**. Drag a brow, lip corner or cheek. Switch to **Side** to adjust nose depth. Drag empty space to orbit, scroll to zoom and hold the spacebar to compare.
 2. Try **Skin**, **Makeup**, **Hair** and **Fabric**. Inspect the eyes or collar up close. Open **Materials** to compare any two of 19 procedural regions under the same light.
@@ -30,7 +34,7 @@ Studio has Chinese and English controls. Some messages and local text commands r
 
 ## Run locally
 
-Use Node.js 24 and npm. Serve the files over HTTP so the browser can load modules and model packets.
+To build from source, use Node.js 24 and npm. Serve the full site over HTTP or open the generated `dist/Bethany.html` directly.
 
 ```sh
 git clone https://github.com/JerryYork3516/eterna-appearance-builder.git

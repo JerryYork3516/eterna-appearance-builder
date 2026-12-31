@@ -1,6 +1,10 @@
 # Eterna 外观构建器
 
-[打开全身工坊](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [打开 Bethany 三维编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
+[打开全身工坊](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [经典编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
+
+**[首页](https://jerryyork3516.github.io/eterna-appearance-builder/)和离线工坊使用同一套模型、纹理、衣装和控件。** 点左上角「☰ → 下载离线工坊」，用 Chrome 双击打开 `Bethany.html`。离线使用时只有跳转到经典编辑器需要联网。发布更新后重新下载即可。
+
+**选用本机皮肤**。两端都可点「☰ → 选择贴图」，一次选中 `FaceBareP1`、`FaceBareRough`、`FaceNormal`、`BodyColorP1`、`BodyRough`、`BodyNormal` 六张正方形贴图。支持 JPG、PNG、WebP，需匹配模型 UV。颜色使用 sRGB，粗糙度和 OpenGL 法线使用线性数据。图片只在当前页面使用，重新打开时需载入同一档案并再次选择同一组贴图。点「恢复内置」可还原。
 
 **全身工坊**在调整五官时也保留衣装和姿势。点「全身」切换四种姿势。拖动旋转，按住 Shift 拖动平移，滚轮缩放，双击部位聚焦。左下角可暂停待机，系统启用减少动态时默认暂停。工坊目前为简体中文，经典编辑器可切换简中和英文。
 
@@ -8,9 +12,9 @@
 
 三维编辑器默认打开 43 岁的虚构角色 Bethany Morgan。在模型上直接拖动五官、改变卷发和体型，再换光线检查效果。浏览器需支持 WebGL 2，无需注册、付费软件或 API 密钥。
 
-[![公开版实机画面，Bethany 与面部调节工具](docs/studio-zh.png)](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN)
+[![公开版实机画面，Bethany 与面部调节工具](docs/studio-zh.png)](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN)
 
-## 试着调整一次
+## 在经典编辑器里调整
 
 1. 在「面部」点「显示调节点」，拖动眉峰、嘴角或脸颊。切到侧面可以调鼻尖前后。拖空白处旋转，滚轮缩放，按住空格对比。
 2. 在皮肤、妆容、头发、面料四页分别调整外观。点「双眼」或「衣领」看近景。「人体材质」提供 19 个分区，能把两块材质放在相同光线下比较。
@@ -30,7 +34,7 @@
 
 ## 本机运行
 
-准备 Node.js 24 和 npm。三维编辑器需要通过本地 HTTP 服务读取模块与模型数据。
+从源码构建需要 Node.js 24 和 npm。可通过本地 HTTP 服务运行整站，也可以直接打开构建得到的 `dist/Bethany.html`。
 
 ```sh
 git clone https://github.com/JerryYork3516/eterna-appearance-builder.git
