@@ -1818,10 +1818,33 @@ export function workshopRig(M) {
         }
         breathRig.refresh();
       }
+      // Work submitted to WebGL can take much longer than the JS call.
+      // Only background motion waits on this fence. Edits always have priority.
+      const gl = r.getContext();
+      let fence = null,
+        submitted = 0,
+        yieldUntil = 0;
+      function canAnimate() {
+        if (gl.isContextLost()) return false;
+        if (fence) {
+          const result = gl.clientWaitSync(fence, 0, 0);
+          if (result === gl.TIMEOUT_EXPIRED) return false;
+          gl.deleteSync(fence);
+          fence = null;
+          const now = performance.now();
+          // Leave time for input and compositing on slow software renderers.
+          const latency = now - submitted;
+          if (latency > 120) yieldUntil = now + Math.min(1600, latency);
+        }
+        return performance.now() >= yieldUntil;
+      }
       function safeRender() {
         if (!wardrobe.dressed() || sets[0].visible || !activeGroup.visible)
           throw Error("请检查上衣与长裤");
+        if (fence) gl.deleteSync(fence);
+        submitted = performance.now();
         r.render(scene, cam);
+        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       }
       function resetMotion(s) {
         breathRig?.reset();
@@ -1993,6 +2016,7 @@ export function workshopRig(M) {
         redraw,
         animate,
         resetMotion,
+        canAnimate,
         coverage,
         pick,
       };

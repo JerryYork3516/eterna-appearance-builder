@@ -283,7 +283,7 @@ export async function openWorkshop(M) {
         return;
       }
       const dt = now - last;
-      if (dt < 1000 / 45) return;
+      if (dt < 1000 / 45 || !api.canAnimate()) return;
       last = now;
       seconds += Math.min(dt, 90) * 0.001;
       const t0 = performance.now();
@@ -1106,21 +1106,78 @@ export async function openWorkshop(M) {
     return a.map(([name, d]) => [name, (q) => merge(q, d)]);
   }
   let tiles = [];
-  function thumbs() {
+  // The unedited resident has eight fixed cards captured from this same
+  // editor. They are confined to the small preset buttons. A custom look
+  // (including a different light or seed) always uses the live renderer.
+  const cardImages = new Map();
+  const cardCache = new Map();
+  function presetsForBase() {
+    const kind =
+      area === "气色" ? "look" : area === "站姿与坐姿" ? "pose" : null;
+    if (!kind || check || tiles.length !== 4) return null;
+    const input = { ...s };
+    if (kind === "pose" || input.previewPose === "relaxed")
+      delete input.previewPose;
+    if (kind === "pose") input.pose = base.pose;
+    if (!same(input, base)) return null;
+    return kind;
+  }
+  async function baseCards(kind, views) {
+    const images = await Promise.all(
+      views.map(async (_, i) => {
+        const file = "./maps/card-" + kind + i + ".webp";
+        if (!cardImages.has(file)) {
+          const image = new Image();
+          image.src = file;
+          cardImages.set(file, image);
+        }
+        const image = cardImages.get(file);
+        await image.decode();
+        return image;
+      }),
+    );
+    if (views !== tiles || kind !== presetsForBase()) return;
+    views.forEach(([pic], i) => {
+      const ctx = pic.getContext("2d");
+      ctx.clearRect(0, 0, pic.width, pic.height);
+      ctx.drawImage(images[i], 0, 0);
+    });
+  }
+  function thumbs(useBase = true) {
     clearTimeout(thumbTimer);
     if (!tiles.length) return;
+    const kind = useBase && presetsForBase();
+    if (kind) {
+      const view = tiles;
+      baseCards(kind, view).catch(() => {
+        if (view === tiles) thumbs(false);
+      });
+      return;
+    }
     thumbTimer = setTimeout(() => {
       if (drag || stage || compare) {
         thumbTimer = setTimeout(thumbs, 250);
         return;
       }
+      const missing = [];
+      for (const [pic, fn] of tiles) {
+        const state = visible(fn(s));
+        const key = JSON.stringify([area, state]);
+        const stored = cardCache.get(key);
+        if (stored) {
+          const ctx = pic.getContext("2d");
+          ctx.clearRect(0, 0, pic.width, pic.height);
+          ctx.drawImage(stored, 0, 0);
+        } else missing.push([pic, state, key]);
+      }
+      if (!missing.length) return;
       const { r } = api;
       try {
         live.rest();
         r.setPixelRatio(1);
         r.setSize(216, 160, false);
         api.cam.aspect = 216 / 160;
-        for (const [pic, fn] of tiles) {
+        for (const [pic, state, key] of missing) {
           const t = target(area);
           if (area === "眼睛颜色") Object.assign(t, { x: 33, span: 55 });
           if (area === "面料")
@@ -1130,8 +1187,15 @@ export async function openWorkshop(M) {
               anchor: [65, -390, 48],
               span: 76,
             });
-          api.paint(visible(fn(s)), t, false);
-          pic.getContext("2d").drawImage(canvas, 0, 0, pic.width, pic.height);
+          api.paint(state, t, false);
+          const ctx = pic.getContext("2d");
+          ctx.clearRect(0, 0, pic.width, pic.height);
+          ctx.drawImage(canvas, 0, 0, pic.width, pic.height);
+          const copy = pic.cloneNode(false);
+          copy.getContext("2d").drawImage(pic, 0, 0);
+          if (cardCache.size >= 24)
+            cardCache.delete(cardCache.keys().next().value);
+          cardCache.set(key, copy);
         }
       } finally {
         api.size();
@@ -1417,8 +1481,15 @@ export async function openWorkshop(M) {
     bind();
     stateButtons();
     go("脸");
-    paint();
+    // go() already schedules a draw. Wait for that frame before reporting ready.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    let width = canvas.clientWidth,
+      height = canvas.clientHeight;
     new ResizeObserver(() => {
+      if (canvas.clientWidth === width && canvas.clientHeight === height)
+        return;
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       api.size();
       draw();
     }).observe(canvas);
