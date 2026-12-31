@@ -1,6 +1,32 @@
 import { createHash } from "node:crypto";
-import { copyFile, cp, readFile, readdir, writeFile } from "node:fs/promises";
+import {
+  rm,
+  copyFile,
+  cp,
+  readFile,
+  readdir,
+  writeFile,
+} from "node:fs/promises";
 import { portable } from "./portable.mjs";
+// Stop rather than publish or delete any other resident's saved HTML.
+const pages = new Set([
+  "index.html",
+  "portrait.html",
+  "classic.html",
+  "workshop.html",
+  "gallery.html",
+  "Mira.html",
+]);
+if (
+  (await readdir("dist")).some(
+    (name) => /\.html?$/i.test(name) && !pages.has(name),
+  )
+)
+  throw Error(
+    "Unexpected HTML in dist. Move it out or build from a clean checkout.",
+  );
+for (const d of ["actor", "maps"])
+  await rm("dist/" + d, { recursive: true, force: true });
 await cp("studio", "dist", { recursive: true });
 for (const [from, to] of Object.entries({
   "studio/workshop.html": "index.html",

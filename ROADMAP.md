@@ -2,9 +2,9 @@
 
 **0.1** · Four original illustrated presets, direct facial edits, Creator and Designer, portable JSON and 12 interface languages. 四套原创肖像、直接捏脸、两种编辑模式、外观存档和多语言。
 
-**0.2** · Studio 04 and the interactive Bethany web model, procedural skin and a 19-region material viewer. 居民构建器、Bethany 三维模型、程序皮肤与材质查看器。
+**0.2** · Studio 04 and an interactive web model, procedural skin and a 19-region material viewer. 居民构建器、三维模型、程序皮肤与材质查看器。
 
-**0.3 candidate / 候选版** · One editor, existing saves, and a verifiable list of web assets for each build. 沿用现有编辑器和存档，每次构建独立记录网页素材版本。
+**0.3 candidate / 候选版** · Procedural Mira, per-character saves, and a verifiable list of web assets for each build. Mira 程序化角色与分角色存档，每次构建独立记录网页素材版本。
 
 **Local prototype / 本地原型** · [Pip archive and Blender reconstruction](docs/resident-archive.md). 已提供独立的本地配方与还原样例。
 

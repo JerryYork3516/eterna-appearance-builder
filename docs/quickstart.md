@@ -2,9 +2,9 @@
 
 ## 3D editor · 三维编辑器
 
-[Edit Bethany](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=en) with **Face → Show points**. Drag a feature, try another light, then save the JSON. See the [English guide](../README.md).
+[Edit Mira](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=en) with **Face → Show points**. Drag a feature, try another light, then save the JSON. See the [English guide](../README.md).
 
-[编辑 Bethany](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN)。点「面部 → 显示调节点」，拖动五官，切换光线后保存 JSON。详见[中文说明](../README.zh-CN.md)。
+[编辑 Mira](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN)。点「面部 → 显示调节点」，拖动五官，切换光线后保存 JSON。详见[中文说明](../README.zh-CN.md)。
 
 ## Illustrated portraits · 2D
 

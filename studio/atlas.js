@@ -241,7 +241,7 @@ function select(id) {
     form === 2 ? "各看接缝，比例独立" : "同步光向与毫米比例";
   $("path").textContent = "Eterna / " + id;
   $("builder").textContent = isLive(id)
-    ? "在 Bethany 上查看 ↗"
+    ? "在 Mira 上查看 ↗"
     : "打开外观构建器 ↗";
   $("builder").href =
     "classic.html" +

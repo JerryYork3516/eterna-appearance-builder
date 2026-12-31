@@ -1,14 +1,12 @@
 # Provenance / 资产来源
 
-The MIT license in this repository covers original editor code, documentation and the original vector examples. It does not grant rights to the Eterna brand or a blanket license to the Bethany character.
+The [MIT license](LICENSE) covers original editor code, the new procedural example and documentation. Brand rights and third-party terms are separate.
 
 | Item | Source | Scope |
 | --- | --- | --- |
-| `studio/actor/*.json` | Bethany Morgan, an Eterna fictional character. Display meshes, clothing, eye and hair geometry, joint positions and pose fields prepared for this web editor. Geometry is quantized and strands are resampled. | The project owner authorized publication for this interactive web example. Browser users receive the files. No independent MIT grant to the character, likeness, geometry, hair, clothing or pose assets. Use your own assets for a separate character product or obtain permission. |
-| `studio/actor/outfit*.json`, `posture.json`, `lock-fit*.json` | New fitted preview blouse, trousers, two poses and hair offsets over the existing Bethany display assets. Positions use the web scale, with 31 samples per main guide and nine per fine guide. | Same interactive example scope as the other Bethany display files. |
-| `studio/maps/card-*.webp` | Lossless copies of the default preset button canvases captured from this public WebGL workshop. Only used in the preset grid. | Same character scope as the other Bethany display files. |
+| `studio/actor/mira.json` and `studio/atelier.js` | Original stylized character profile and geometry constructed in JavaScript. Preset cards render locally from that character. | MIT with the editor. |
+| `docs/studio*.png` | Browser screenshots of the procedural example. | Original editor imagery. No brand endorsement. |
 | `studio/maps/palm-sole.webp` | Procedurally drawn 512 px pressure, crease and temperature mask, lossless WebP | Original demo material. No captured skin. |
-| `docs/studio*.png` | Actual browser captures of the public editor and web character | Same character scope as above |
 | `studio/maps/Linen*.webp` | [Poly Haven Rough Linen](https://polyhaven.com/a/rough_linen), converted to WebP | [CC0](https://polyhaven.com/license) |
 | Other WebP maps | Synthetic pigmentation, relief, roughness, cosmetics, iris, root masks and 19 procedural tiles created for this editor | Project-generated demo materials. No research scans or photographs. Region sizes are illustrative. |
 | Pip fixture and generated test data | Original synthetic clothed bust, rig and procedural scalar grids from `resident/fixture.mjs`. No scans or third-party character inputs. | MIT with the source code. |
@@ -19,4 +17,4 @@ The MIT license in this repository covers original editor code, documentation an
 
 Development dependencies include [TypeScript](https://github.com/microsoft/TypeScript) and [Playwright](https://github.com/microsoft/playwright) under Apache-2.0 and [Prettier](https://github.com/prettier/prettier) under MIT. CI references GitHub actions by commit.
 
-本仓库公开可交互的 Bethany 网页展示数据，浏览器可以保存这些文件。角色、模型和截图不随编辑器代码一并授予 MIT 许可。研究扫描、原始工程、录音、身份档案和私有服务均未包含。亚麻来自 Poly Haven，其他皮肤与眼部贴图为本示例程序生成。请保留第三方署名和许可。
+公开示例使用独立的 Mira 配置与程序化几何，随原创代码以 MIT 授权。第三方布料材质和运行库按各自条款使用。请保留原始授权说明。

@@ -6,30 +6,8 @@ import { mount, regions } from "./studio.js";
 import "./regions.js";
 const status = document.querySelector("#status");
 const workshop = document.documentElement.hasAttribute("data-workshop");
-const fits = ["neutral", "relaxed", "seated", "elbow", "raise"];
-const extra = workshop
-  ? [
-      "posture",
-      "outfit",
-      "lock-fit0",
-      "lock-fit1",
-      ...fits.map((key) => "outfit-" + key),
-    ]
-  : [];
-const names = [
-  "look",
-  "form",
-  "body",
-  "cloth",
-  "collar",
-  "pose0",
-  "pose1",
-  "pose2",
-  "curl0",
-  "curl1",
-  "curl2",
-  "curl3",
-];
+const names = ["mira"],
+  extra = [];
 // Texture tiles do not depend on geometry. Stream both together with a
 // bounded queue, sharing the neck maps between the head and body.
 async function load(maps) {
@@ -68,54 +46,11 @@ async function load(maps) {
           throw Error(key + " · " + e.message);
         }
       }
-      if (!failed)
-        status.textContent = "Bethany Morgan　" + ++done + " / " + total;
+      if (!failed) status.textContent = "Mira　" + ++done + " / " + total;
     }
   }
   await Promise.all(Array.from({ length: 8 }, worker));
   return { packets, textures };
-}
-// Curves are interleaved across four packets. Restore the original order so
-// per-strand variation, pick positions and deterministic grooming agree.
-function groom(packets) {
-  const unpack = (v) =>
-    unzlibSync(
-      Uint8Array.fromBase64
-        ? Uint8Array.fromBase64(v)
-        : Uint8Array.from(atob(v), (c) => c.charCodeAt(0)),
-    );
-  const pack = (a) => {
-    const bytes = zlibSync(new Uint8Array(a.buffer), { level: 1 });
-    if (bytes.toBase64) return bytes.toBase64();
-    let s = "";
-    for (let i = 0; i < bytes.length; i += 16384)
-      s += String.fromCharCode(...bytes.subarray(i, i + 16384));
-    return btoa(s);
-  };
-  const blocks = packets.map((q) => {
-    const p = new Int16Array(unpack(q.p).buffer);
-    for (let i = 3; i < p.length; i++) p[i] += p[i - 3];
-    return { p, r: unpack(q.r), w: unpack(q.w), c: unpack(q.c), off: 0 };
-  });
-  const strands = blocks.reduce((n, q) => n + q.w.length, 0),
-    n = blocks.reduce((n, q) => n + q.r.length, 0);
-  const w = new Uint8Array(strands),
-    c = w.slice(),
-    p = new Int16Array(3 * n),
-    r = new Uint8Array(n);
-  for (let i = 0, t = 0; i < strands; i++) {
-    const q = blocks[i % 4],
-      idx = i >> 2,
-      m = q.w[idx];
-    w[i] = m;
-    c[i] = q.c[idx];
-    p.set(q.p.subarray(q.off * 3, (q.off + m) * 3), t * 3);
-    r.set(q.r.subarray(q.off, q.off + m), t);
-    t += m;
-    q.off += m;
-  }
-  for (let j = p.length - 1; j >= 3; j--) p[j] -= p[j - 3];
-  return { w: pack(w), r: pack(r), p: pack(p), c: pack(c) };
 }
 try {
   if (
@@ -151,7 +86,6 @@ try {
     Object.entries(mapNames).map(([k, x]) => [k, "./maps/" + x + ".webp"]),
   );
   const { packets, textures } = await load(maps);
-  const [look, Neutral, body, cloth, collar, p0, p1, p2, ...hair] = packets;
   const layers = [
     ["roots", 0.64, [0.42, 0.35, 0.31], 0.035],
     ["foundation", 0.52, [1.055, 1.06, 1.045], 0.068],
@@ -161,35 +95,23 @@ try {
     ["blush", 0.37, [1.12, 0.837, 0.82], -0.021],
     ["lip", 0.43, [1.105, 0.62, 0.739], -0.14],
   ];
-  status.textContent = "Bethany Morgan　·　WebGL 2";
-  window.bethany = {
-    Preview: { ...look, ...cloth, ...collar, hair: groom(hair.slice(0, 4)) },
-    Neutral,
-    layers,
-    maps,
-  };
-  window.eternaBody = { ...body, poses: [p0, p1, p2] };
+  status.textContent = "Mira　·　WebGL 2";
+  window.mira = { layers, maps };
   const M = {
     recipe,
     three,
     textures,
     fflate: { unzlibSync, zlibSync },
     workshop,
+    profile: packets[0],
   };
   mount(M);
   if (workshop) {
-    const [pose, fit, a, b, ...clothes] = packets.slice(names.length);
-    window.eternaPose04 = pose;
-    window.eternaFit02 = {
-      ...fit,
-      hair: { ...fit.hair, hair: [a.offsets, b.offsets] },
-      poses: Object.fromEntries(fits.map((id, i) => [id, clothes[i]])),
-    };
     const { openWorkshop } = await import("./workshop.js");
     await openWorkshop(M);
   }
 } catch (e) {
-  status.textContent = "Bethany · " + e.message;
+  status.textContent = "Mira · " + e.message;
   const fallback = document.createElement("a");
   fallback.href = "portrait.html";
   fallback.textContent = " 2D editor ↗";
