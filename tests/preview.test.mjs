@@ -33,12 +33,9 @@ test("web build pins each preview exactly once and matches source bytes", async 
 
 test("default workshop and portable file share one preview set and shell", async () => {
   const [html, alias, page, manifest] = await Promise.all(
-    [
-      "index.html",
-      "workshop.html",
-      "Bethany.html",
-      "preview-manifest.json",
-    ].map((name) => readFile("dist/" + name, "utf8")),
+    ["index.html", "workshop.html", "Mira.html", "preview-manifest.json"].map(
+      (name) => readFile("dist/" + name, "utf8"),
+    ),
   );
   assert.equal(html, alias);
   assert.ok(html.includes("data-workshop"));
@@ -64,4 +61,36 @@ test("default workshop and portable file share one preview set and shell", async
   }
   assert.ok(page.includes('<script type="importmap">'));
   assert.ok(!page.includes('<script type="module" src='));
+});
+
+test("only the procedural public profile ships, without portrait cards or other portable archives", async () => {
+  const allowed = [
+    "Mira.html",
+    "classic.html",
+    "gallery.html",
+    "index.html",
+    "portrait.html",
+    "workshop.html",
+  ];
+  assert.deepEqual(
+    (await readdir("dist")).filter((x) => x.endsWith(".html")).sort(),
+    allowed,
+  );
+  for (const dir of ["studio", "dist"]) {
+    assert.deepEqual(await readdir(dir + "/actor"), ["mira.json"]);
+    const actor = JSON.parse(await readFile(dir + "/actor/mira.json", "utf8"));
+    assert.equal(actor.id, "mira");
+    assert.equal(actor.profile, "atelier-1");
+    assert.deepEqual(Object.keys(actor).sort(), [
+      "hair",
+      "id",
+      "iris",
+      "profile",
+      "shirt",
+      "skin",
+    ]);
+    assert.ok(
+      (await readdir(dir + "/maps")).every((name) => !name.startsWith("card-")),
+    );
+  }
 });

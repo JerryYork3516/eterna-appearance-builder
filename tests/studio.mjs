@@ -84,7 +84,7 @@ try {
   await page.waitForFunction(() => !!window.eterna?.record, undefined, {
     timeout: 90000,
   });
-  assert.equal(assets.filter((x) => x.includes("/actor/")).length, 12);
+  assert.equal(assets.filter((x) => x.includes("/actor/")).length, 1);
   assert.equal(assets.filter((x) => x.includes("/maps/")).length, 44);
   assert.equal(
     new Set(assets).size,
@@ -92,12 +92,12 @@ try {
     "No duplicate first-load requests",
   );
   const initial = await read();
-  assert.equal(initial.schema, "eterna.studio04/Bethany");
-  assert.equal(initial.residentId, "bethany");
+  assert.equal(initial.schema, "eterna.studio04/Mira");
+  assert.equal(initial.residentId, "mira");
   assert.equal(Object.keys(initial.parameters).length, 82);
   assert.equal(await page.locator("#tabs button").count(), 8);
   const brand = "Eterna Appearance Builder";
-  assert.equal(await page.title(), brand + " · Bethany Morgan");
+  assert.equal(await page.title(), brand + " · Mira");
   assert.equal(
     await page.locator("header .caption").innerText(),
     "Appearance Builder",
@@ -109,7 +109,7 @@ try {
     JSON.stringify({ initial, straight }, null, 2),
   );
   const legacy = JSON.parse(
-    await readFile(new URL("./bethany-v0.2.json", import.meta.url), "utf8"),
+    await readFile(new URL("./mira.json", import.meta.url), "utf8"),
   );
   assert.deepEqual(initial, legacy);
   await choose("variant", 1);
@@ -229,7 +229,7 @@ try {
     );
     assert.deepEqual(await read(), final);
   }
-  const stored = await capture(page, "bethany");
+  const stored = await capture(page, "mira");
   assert.deepEqual(stored.appearance, final);
   await page.click("#language");
   assert.equal(await page.locator("#points").innerText(), "Show points");
@@ -237,7 +237,7 @@ try {
   await page.click("#language");
   assert.equal(await page.locator("#points").innerText(), "显示调节点");
   assert.deepEqual(await read(), final);
-  assert.deepEqual(await capture(page, "bethany"), stored);
+  assert.deepEqual(await capture(page, "mira"), stored);
   await page.click("#shotNow");
   await page.waitForSelector("dialog[open] #package04");
   await page.click("#closeHD");

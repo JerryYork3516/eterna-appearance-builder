@@ -46,7 +46,7 @@ export async function portable(files) {
       'href="classic.html"',
       'href="https://jerryyork3516.github.io/eterna-appearance-builder/classic.html"',
     )
-    .replace('href="Bethany.html"', 'href=""')
+    .replace('href="Mira.html"', 'href=""')
     .replace(
       '<link rel="stylesheet" href="workshop.css" />',
       () => "<style>" + css + "</style>",
@@ -73,5 +73,5 @@ export async function portable(files) {
     html.includes('src="start.js"')
   )
     throw Error("Check the workshop shell before packaging it");
-  await writeFile("dist/Bethany.html", html);
+  await writeFile("dist/Mira.html", html);
 }

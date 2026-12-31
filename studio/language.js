@@ -50,8 +50,8 @@
     按住查看初始状态: "Hold for original",
     "空白处旋转 · 滚轮缩放 · 空格对比":
       "Drag to orbit · Scroll to zoom · Hold space to compare",
-    "直接拖动 Bethany 的五官、发梢或肌肉":
-      "Drag a feature, curl or muscle on Bethany",
+    "直接拖动 Mira 的五官、发梢或肌肉":
+      "Drag a feature, curl or muscle on Mira",
     "直接拖动眼周、眉毛、鼻翼、嘴唇和下颌。转到侧面可调鼻尖前后。":
       "Drag the eyes, brows, nose, lips or jaw. In side view, drag the tip of the nose to change its depth.",
     "直接拖动模型上的部位，或点选下方区域后调整。":
@@ -200,14 +200,14 @@
     放松: "Relaxed",
     抬臂: "Raised",
     屈肘: "Bent",
-    运动服: "Sportswear",
+    着装: "Outfit",
     灰模: "Clay",
-    骨骼: "Skeleton",
-    拉伸: "Stretch",
-    "红色表示表面拉伸，蓝色表示压缩，绿色接近静止面积。":
-      "Red shows stretch, blue compression, green the rest area.",
-    "使用 P1 运动服检查体型，头发和上衣留在定妆视图。肌肉是局部外形控制。":
-      "The body view uses sportswear. Return to Face for the hair and shirt. Muscle controls adjust shape.",
+    线框: "Wireframe",
+    分区: "Regions",
+    "颜色区分不同部件，不测量表面形变。":
+      "Colors mark parts and do not measure deformation.",
+    "在同一套衣服下检查形体和姿势。肌肉控制局部外形。":
+      "Check proportions and poses in the same clothes. Muscle controls change local shape.",
     "粘贴 AI 返回的参数，或用本地短指令试调。不会上传模型或调用云端。":
       "Paste a JSON edit or try a local sample. No model upload or cloud calls.",
     "卷度增加 25，发量减少 10，嘴角上移 8": '{"changes":{"hairCurl":25}}',
@@ -236,7 +236,7 @@
     "导出当前外观参数，可交给兼容的 P1 本地构建工具。此文件不含网格、绑定或纹理。网页不会启动 Blender。":
       "Save parameters for a compatible local P1 tool. This file contains no meshes, rig or textures. Blender stays offline.",
     人体材质库: "Material library",
-    "在 Bethany 上查看": "View on Bethany",
+    "在 Mira 上查看": "View on Mira",
     打开外观构建器: "Open studio",
     部位: "Region",
     双区对比: "Compare",

@@ -37,7 +37,7 @@ try {
     page.waitForFunction(
       () =>
         window.eterna?.coverage ||
-        document.querySelector("#status").innerText.startsWith("Bethany · "),
+        document.querySelector("#status").innerText.startsWith("Mira · "),
       null,
       { timeout: 90000 },
     );
@@ -51,16 +51,32 @@ try {
       idle: window.eterna.motion().frames,
     }));
   const before = await sample();
+  await assert.rejects(
+    page.evaluate(
+      (d) => window.eterna.restore({ ...d, residentId: "unrelated" }),
+      before.record,
+    ),
+    /档案与居民不匹配/,
+  );
+  assert.deepEqual((await sample()).record, before.record);
   function covered(coverage) {
     assert.equal(coverage.dressed, true);
     assert.deepEqual(coverage.idleUnsupported, []);
-    const { faces, uncoveredVertices, uncoveredFaces, rows, maxError } =
-      coverage.skin;
-    assert.equal(faces, 60816);
-    assert.equal(uncoveredFaces + uncoveredVertices, 0);
-    assert.ok(maxError < 0.001);
-    assert.equal(Object.keys(rows).length, 11);
-    for (const region of Object.values(rows)) assert.ok(region.faces > 0);
+    assert.equal(coverage.profile, "mira");
+    for (const id of [
+      "neck",
+      "torso",
+      "upper_arm",
+      "elbow_knee",
+      "forearm",
+      "palm",
+      "hand_back",
+      "thigh",
+      "shin",
+      "foot_top",
+      "sole",
+    ])
+      assert.ok(coverage.parts[id] > 0, id);
   }
   covered(before.coverage);
   assert.equal(Object.keys(before.record.parameters).length, 82);
@@ -100,6 +116,7 @@ try {
   };
   await settle();
   await snap("standing");
+  const poses = new Set();
   for (const [label, value] of [
     ["原站姿", 0],
     ["屈肘", 2],
@@ -112,6 +129,9 @@ try {
       .first()
       .click();
     await settle();
+    poses.add(
+      await page.evaluate(() => document.querySelector("#model").toDataURL()),
+    );
     const curr = await sample();
     covered(curr.coverage);
     assert.equal(
@@ -122,13 +142,14 @@ try {
     );
     if (value === 0) await snap("original");
   }
+  assert.equal(poses.size, 4);
   await snap("seated");
   const saved = (await sample()).record;
   await page.click("#mode");
   assert.deepEqual((await sample()).record, saved);
   const plain = await page.evaluate((d) => window.eterna.restore(d), {
     schema: saved.schema,
-    residentId: "bethany",
+    residentId: "mira",
     parameters: saved.parameters,
   });
   assert.deepEqual(plain.parameters, saved.parameters);
@@ -153,7 +174,7 @@ try {
       if (/^https?:/.test(r.url())) sent.push(r.url());
     });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(new URL("../dist/Bethany.html", import.meta.url).href, {
+    await page.goto(new URL("../dist/Mira.html", import.meta.url).href, {
       waitUntil: "domcontentloaded",
       timeout: 90000,
     });
@@ -197,7 +218,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "Workshop: WebGL, 11 weighted regions, idle, navigation, clothing, four poses and archive round trip OK",
+    "Workshop: WebGL, 11 body regions, idle, navigation, clothing, four poses and archive round trip OK",
   );
 } finally {
   await browser?.close();

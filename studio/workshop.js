@@ -1,14 +1,14 @@
 import { bindSkinFiles } from "./skin-files.js";
-import { imageURL } from "./assets.js";
+
 import "./workshop-details.js";
-import "./workshop-skin.js";
+
 import { workshopRig } from "./workshop-rig.js";
 export async function openWorkshop(M) {
   const EternaWorld = workshopRig(M);
   window.dressed = true;
   window.sourceArchive = {
-    schema: "eterna.studio04/Bethany",
-    residentId: "bethany",
+    schema: "eterna.studio04/Mira",
+    residentId: "mira",
     parameters: {
       region: 100,
       pigment: 100,
@@ -32,14 +32,14 @@ export async function openWorkshop(M) {
       thread: 100,
       matte: 100,
       size: 100,
-      dye: "#ffffff",
+      dye: M.profile.shirt,
       pose: 0,
       inspect: 0,
       blink: 0,
-      hairColor: "#50301e",
+      hairColor: M.profile.hair,
       gazeX: 0,
       gazeY: 0,
-      noseZ: 17,
+      noseZ: 0,
       hairLength: 0,
       hairVolume: 7,
       hairDensity: 0,
@@ -86,7 +86,7 @@ export async function openWorkshop(M) {
       topLipY: 0,
       bottomLipX: 0,
       bottomLipY: 0,
-      cheekX: 8,
+      cheekX: 0,
       cheekY: 0,
       jawX: 0,
       jawY: 0,
@@ -387,107 +387,9 @@ export async function openWorkshop(M) {
     };
   }
 
-  // Choose from unobstructed views of the current hand. Pose is read only.
-  // Project the posed hand, body, shirt and trousers to a small depth buffer.
-  function handLens(back, point) {
-    const skin = api.bodyRig.skin;
-    const parts = [
-      skin,
-      ...["linen", "pants"].map((k) =>
-        api.sets[1].getObjectByName("02 | " + k),
-      ),
-    ];
-    const [ax, ay, az] = point;
-    const side = back ? 2 : 3;
-    const meshes = parts.map((obj) => {
-      const a = obj.geometry.attributes;
-      return {
-        p: a.position.array,
-        n: a.normal.array,
-        region: a.skinPart?.array,
-      };
-    });
-    const candidates = [];
-    const g = meshes[0];
-    let nx = 0,
-      ny = 0,
-      nz = 0;
-    for (let i = 0; i < g.p.length; i += 3) {
-      const x = g.p[i] - ax,
-        y = g.p[i + 1] - ay,
-        z = g.p[i + 2] - az;
-      const k =
-        Math.max(0, 1 - (x * x + y * y + z * z) / 4900) *
-        g.region[(4 * i) / 3 + side];
-      nx += g.n[i] * k;
-      ny += g.n[i + 1] * k;
-      nz += g.n[i + 2] * k;
-    }
-    const a = Math.atan2(nx, nz),
-      b = Math.atan2(ny, Math.hypot(nx, nz));
-    const add = (yaw, pitch) =>
-      candidates.push([
-        Math.sin(yaw) * Math.cos(pitch),
-        Math.sin(pitch),
-        Math.cos(yaw) * Math.cos(pitch),
-      ]);
-    add(a, b);
-    for (const y of [-0.95, -0.48, 0, 0.48, 0.95])
-      for (const x of [-0.6, 0, 0.6]) add(a + y, b + x);
-    add(0, 0);
-    add(-0.8, -0.25);
-    add(0.8, -0.25);
-    let best = -Infinity,
-      out;
-    const d = new Float32Array(36 * 36),
-      quality = new Float32Array(d.length);
-    for (const [X, Y, Z] of candidates) {
-      let ry = -Math.asin(clamp(X, -1, 1)),
-        rx = Math.atan2(Y, Z);
-      if (Math.abs(rx) > Math.PI / 2) {
-        rx += rx > 0 ? -Math.PI : Math.PI;
-        ry = (ry < 0 ? -Math.PI : Math.PI) - ry;
-      }
-      const sx = Math.sin(rx),
-        cx = Math.cos(rx),
-        cy = Math.cos(ry),
-        sy = Math.sin(ry);
-      quality.fill(0);
-      d.fill(-1e4);
-      for (const { p, n, region } of meshes) {
-        for (let i = 0; i < p.length; i += 3) {
-          const x = p[i] - ax,
-            y = p[i + 1] - ay,
-            z = p[i + 2] - az,
-            depth = X * x + Y * y + Z * z;
-          if (depth < -116 || depth > 582) continue;
-          const scale = 0.18 / (1 - depth / 663);
-          const u = Math.floor(18 + scale * (cy * x + sy * (sx * y + cx * z)));
-          if (u < 0 || u >= 36) continue;
-          const v = Math.floor(18 + scale * (cx * y - sx * z));
-          if (v < 0 || v >= 36) continue;
-          const j = u + 36 * v;
-          if (d[j] >= depth) continue;
-          d[j] = depth;
-          quality[j] =
-            !region || x * x + y * y + z * z > 15376
-              ? 0
-              : region[(i / 3) * 4 + side] *
-                Math.max(0, n[i] * X + n[i + 1] * Y + n[i + 2] * Z);
-        }
-      }
-      let sum = 0;
-      for (const q of quality) sum += q;
-      const score = sum * (0.95 + 0.05 * Z);
-      if (score > best) {
-        best = score;
-        out = { rx, ry, score: Math.round(sum) };
-      }
-    }
-    return out;
+  function handLens(back) {
+    return { ry: back ? 0.2 : -0.5, rx: 0, score: 90 };
   }
-
-  ("use strict");
   window.builderDress = (T, { sets, mats, bodyRig, hair }) => {
     const slots = new Map();
     for (const k of ["face", "body", "linen", "hair", "root", "loose"]) {
@@ -677,7 +579,7 @@ export async function openWorkshop(M) {
       (ext.includes(k) ? extras : parameters)[k] = v;
     return {
       schema: source.schema,
-      residentId: "bethany",
+      residentId: "mira",
       parameters,
       ...(Object.keys(extras).length ? { extras } : {}),
     };
@@ -686,11 +588,11 @@ export async function openWorkshop(M) {
     if (
       ![
         source.schema,
-        "eterna.studio03/Bethany",
-        "eterna.studio02/Bethany",
-        "eterna.texture01/Bethany",
+        "eterna.studio03/Mira",
+        "eterna.studio02/Mira",
+        "eterna.texture01/Mira",
       ].includes(d?.schema) ||
-      (d.schema === source.schema && d.residentId !== "bethany")
+      d.residentId !== "mira"
     )
       throw Error("档案与居民不匹配");
     if (d.extras && Object.keys(d.extras).some((k) => !ext.includes(k)))
@@ -1108,55 +1010,10 @@ export async function openWorkshop(M) {
     return a.map(([name, d]) => [name, (q) => merge(q, d)]);
   }
   let tiles = [];
-  // The unedited resident has eight fixed cards captured from this same
-  // editor. They are confined to the small preset buttons. A custom look
-  // (including a different light or seed) always uses the live renderer.
-  let customSkin = false;
-  const cardImages = new Map();
   const cardCache = new Map();
-  function presetsForBase() {
-    const kind =
-      area === "气色" ? "look" : area === "站姿与坐姿" ? "pose" : null;
-    if (customSkin || !kind || check || tiles.length !== 4) return null;
-    const input = { ...s };
-    if (kind === "pose" || input.previewPose === "relaxed")
-      delete input.previewPose;
-    if (kind === "pose") input.pose = base.pose;
-    if (!same(input, base)) return null;
-    return kind;
-  }
-  async function baseCards(kind, views) {
-    const images = await Promise.all(
-      views.map(async (_, i) => {
-        const file = "./maps/card-" + kind + i + ".webp";
-        if (!cardImages.has(file)) {
-          const image = new Image();
-          image.src = imageURL(file);
-          cardImages.set(file, image);
-        }
-        const image = cardImages.get(file);
-        await image.decode();
-        return image;
-      }),
-    );
-    if (views !== tiles || kind !== presetsForBase()) return;
-    views.forEach(([pic], i) => {
-      const ctx = pic.getContext("2d");
-      ctx.clearRect(0, 0, pic.width, pic.height);
-      ctx.drawImage(images[i], 0, 0);
-    });
-  }
-  function thumbs(useBase = true) {
+  function thumbs() {
     clearTimeout(thumbTimer);
     if (!tiles.length) return;
-    const kind = useBase && presetsForBase();
-    if (kind) {
-      const view = tiles;
-      baseCards(kind, view).catch(() => {
-        if (view === tiles) thumbs(false);
-      });
-      return;
-    }
     thumbTimer = setTimeout(() => {
       if (drag || stage || compare) {
         thumbTimer = setTimeout(thumbs, 250);
@@ -1224,7 +1081,7 @@ export async function openWorkshop(M) {
       ? "体态检查 · 仅预览"
       : visible(s).model && !window.dressed
         ? "P1 · 发衣尚未接入"
-        : "43 岁　/　定妆";
+        : "造型预览";
     el("h2", p, area);
     tiles = [];
     if (choices().length) {
@@ -1467,7 +1324,7 @@ export async function openWorkshop(M) {
             type: "application/json",
           }),
         );
-        a.download = "Bethany.json";
+        a.download = "Mira.json";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       } catch (err) {
@@ -1476,7 +1333,7 @@ export async function openWorkshop(M) {
     };
   }
   async function start() {
-    api = await EternaWorld(canvas, window.bethany);
+    api = await EternaWorld(canvas, window.mira);
     for (const h of api.faces[0].handles) {
       if (/[LR]$/.test(h.id))
         for (const k of [h.x, h.y])
@@ -1486,7 +1343,6 @@ export async function openWorkshop(M) {
     }
     for (const h of api.bodyRig.handles) names[h.id] = h.label;
     bindSkinFiles(api, (custom) => {
-      customSkin = custom;
       cardCache.clear();
       draw();
       thumbs();

@@ -1,40 +1,30 @@
 # Eterna 外观构建器
 
-[打开全身工坊](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [经典编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
+[打开全身工坊](https://jerryyork3516.github.io/eterna-appearance-builder/) · [经典编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN) · [查看材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?compare=neck) · [English](README.md)
 
-**[首页](https://jerryyork3516.github.io/eterna-appearance-builder/)和离线工坊使用同一套模型、纹理、衣装和控件。** 点左上角「☰ → 下载离线工坊」，用 Chrome 双击打开 `Bethany.html`。离线使用时只有跳转到经典编辑器需要联网。发布更新后重新下载即可。
+Mira 是公开示例角色。浏览器用曲线和曲面实时生成她的外观。需要 WebGL 2，免注册，无需 API 密钥或远程渲染。
 
-**选用本机皮肤**。两端都可点「☰ → 选择贴图」，一次选中 `FaceBareP1`、`FaceBareRough`、`FaceNormal`、`BodyColorP1`、`BodyRough`、`BodyNormal` 六张正方形贴图。支持 JPG、PNG、WebP，需匹配模型 UV。颜色使用 sRGB，粗糙度和 OpenGL 法线使用线性数据。图片只在当前页面使用，重新打开时需载入同一档案并再次选择同一组贴图。点「恢复内置」可还原。
+[![Mira 经典编辑器中的面部调整界面](docs/studio-zh.png)](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN)
 
-**全身工坊**在调整五官时也保留衣装和姿势。点「全身」切换四种姿势。拖动旋转，按住 Shift 拖动平移，滚轮缩放，双击部位聚焦。左下角可暂停待机，系统启用减少动态时默认暂停。工坊目前为简体中文，经典编辑器可切换简中和英文。
+## 上手试试
 
-切换前请保存档案。工坊可读取旧版 Bethany JSON。工坊新档请在工坊重开，经典版不会保留新增的姿势、虹膜色和质感选项。坐姿预览未放椅子，领口、肩肘仍可能穿插。影视布料和连续表演尚未验收。
+1. 拖动旋转，按住 Shift 拖动平移，滚轮缩放，双击聚焦。点「全身」查看姿势。左下角可暂停待机动作。
+2. 调整气色、头发或穿搭，按住对比。点「保存档案」下载 Mira.json，再用「导入」恢复。
+3. 在菜单中选择「下载离线工坊」，用 Chrome 打开 Mira.html。新版发布后需要重新下载。跳转其他编辑器需要联网。
 
-三维编辑器默认打开 43 岁的虚构角色 Bethany Morgan。在模型上直接拖动五官、改变卷发和体型，再换光线检查效果。浏览器需支持 WebGL 2，无需注册、付费软件或 API 密钥。
+全身工坊使用简体中文。经典编辑器有中英文界面，在「面部」打开「显示调节点」即可拖动五官。「AI 调整」在本地预览参数，不调用云端模型。[插画版](https://jerryyork3516.github.io/eterna-appearance-builder/portrait.html)提供四套预设和 [12 种语言草稿](docs/quickstart.md)。
 
-[![公开版实机画面，Bethany 与面部调节工具](docs/studio-zh.png)](https://jerryyork3516.github.io/eterna-appearance-builder/classic.html?lang=zh-CN)
+## 能力与存档
 
-## 在经典编辑器里调整
+Mira 使用独立的[角色配置](studio/actor/mira.json)和[几何生成器](studio/atelier.js)。三维预览采用风格化造型，部分参数仅保存在配方中。坐姿不含椅子，发衣交界处可能穿插。分区颜色只用于辨认部件。
 
-1. 在「面部」点「显示调节点」，拖动眉峰、嘴角或脸颊。切到侧面可以调鼻尖前后。拖空白处旋转，滚轮缩放，按住空格对比。
-2. 在皮肤、妆容、头发、面料四页分别调整外观。点「双眼」或「衣领」看近景。「人体材质」提供 19 个分区，能把两块材质放在相同光线下比较。
-3. 切到「体型」或「肌肉」，查看运动服全身模型。选择放松、抬臂或屈肘，也可以查看骨骼和表面拉伸。点「面部」返回穿衬衫的定妆视图。
-4. 在「AI 调整」输入「卷度增加 25，嘴角上移 8」或粘贴 `{"changes":{"hairCurl":25,"cornerY":8}}`，试调后保留或放弃。网页在本地解析指令，不调用云端模型。
-5. 点「保存档案」下载 `Bethany.json`，用「导入」还原。中途切换语言不丢参数。同一标签页进入材质库后，可通过返回链接恢复外观。刷新或离开前请先保存。
+工坊档案请用工坊重开，以保留姿势、虹膜和质感等扩展参数。经典版只读取基础参数。其他角色请在原有编辑器中打开。JSON 不含模型或纹理，本机替换的贴图只在当次会话有效。详见[格式说明](docs/format.md)。
 
-## 本地母版与配方
-
-安装依赖后，运行 `npm run demo:archive`，用原创测试居民 Pip 比较 1K 和 4K 预览下的两份源资产包。[架构及验证说明](docs/resident-archive.md)包含配方接口、哈希校验和可选的 Blender 还原测试。网页版继续保存外观参数，母版只在本地处理。
-
-## 公开内容与差异
-
-浏览器会下载经过处理的 Bethany 展示模型、重采样发丝、服装与姿势数据。公开版使用程序生成的皮肤、眼睛与分区纹理，肤质和制作版有差异。经典版将定妆与全身分开预览，肌肉是局部外形控制，衬衫和卷发没有实时物理模拟。「导出 P1」只导出参数。制作工程、研究限定扫描、声音和私有服务均未公开。
-
-三维界面支持简中和英文，部分提示和本地短指令仍为中文。[二维肖像编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/portrait.html?lang=zh-CN)保留四个预设、简易与专业模式、[12 种语言初稿](docs/quickstart.md)和原有存档。两种编辑器的[存档格式](docs/format.md)不同。
+安装依赖后可运行 `npm run demo:archive`，用独立的 [Pip 样例](docs/resident-archive.md)比较两种预览精度下的源资产包。Mira 不含影视母版。
 
 ## 本机运行
 
-从源码构建需要 Node.js 24 和 npm。可通过本地 HTTP 服务运行整站，也可以直接打开构建得到的 `dist/Bethany.html`。
+从源码构建需要 Node.js 24 和 npm。可通过本地 HTTP 服务运行整站，也可以直接打开构建得到的 `dist/Mira.html`。
 
 ```sh
 git clone https://github.com/JerryYork3516/eterna-appearance-builder.git
@@ -47,4 +37,4 @@ npm start
 
 [路线图](ROADMAP.md) · [新手任务](https://github.com/JerryYork3516/eterna-appearance-builder/issues) · [讨论区](https://github.com/JerryYork3516/eterna-appearance-builder/discussions) · [翻译](docs/translations.md) · [治理](GOVERNANCE.md) · [行为规范](CODE_OF_CONDUCT.md) · [安全](SECURITY.md) · [维护配置](docs/maintainers.md) · [更新记录](CHANGELOG.md)
 
-原创编辑器代码采用 [MIT 许可](LICENSE)。Bethany 角色数据与第三方材质单独说明，复用前请查看[资产来源](ASSETS.md)。
+原创编辑器代码采用 [MIT 许可](LICENSE)。复用前请查看[资产来源](ASSETS.md)。
