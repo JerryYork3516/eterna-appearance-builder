@@ -1,3 +1,4 @@
+import { presented } from "./present.mjs";
 import { capture } from "./capture.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -48,11 +49,13 @@ try {
         errors.push("Off-site " + req.url());
     });
   await mkdir("artifacts", { recursive: true });
-  const choose = (id, i) =>
-    page
+  const choose = async (id, i) => {
+    await page
       .locator("#" + id + " button")
       .nth(i)
       .click();
+    await presented(page);
+  };
   const read = () => page.evaluate(() => window.eterna.record());
   const param = async (k) => (await read()).parameters[k];
   // Sample the actual WebGL drawing buffer, not labels or a reference screenshot.
@@ -113,6 +116,7 @@ try {
   assert.notEqual(await frame(), straight);
   await choose("variant", 0);
   await page.click("#points");
+  await presented(page);
   const anchor = page.locator("#marks [data-key=nose]");
   const { x, y, width, height } = await anchor.boundingBox();
   await page.mouse.move(x + width / 2, y + height / 2);
@@ -123,17 +127,22 @@ try {
   assert.notDeepEqual(changed, initial);
   assert.notEqual(await frame(), straight);
   await page.click("#undo");
+  await presented(page);
   assert.deepEqual(await read(), initial);
   await page.click("#redo");
+  await presented(page);
   assert.deepEqual(await read(), changed);
   await page.click("#blink");
+  await presented(page);
   assert.equal(await param("blink"), 100);
   await page.click("#blink");
+  await presented(page);
   await choose("gaze", 0);
   assert.equal(await param("gazeX"), -55);
   await choose("tabs", 0);
   assert.equal(await page.locator("#focusParts button").count(), 11);
   await page.click("#nextSeed");
+  await presented(page);
   await choose("tabs", 1);
   await choose("presets", 2);
   assert.ok((await param("blush")) > 0);
@@ -142,6 +151,7 @@ try {
   assert.equal(await param("hairCurl"), 51);
   await choose("tabs", 2);
   await page.locator(".swatch button").last().click();
+  await presented(page);
   assert.notEqual(await param("dye"), initial.parameters.dye);
   await choose("tabs", 5);
   assert.equal(await param("model"), 1);
@@ -160,6 +170,7 @@ try {
   await choose("tabs", 7);
   await page.fill("#cmd", '{"changes":{"muscleArm":23,"bodyFat":-4}}');
   await page.click("#apply");
+  await presented(page);
   assert.equal(
     await page.evaluate(() => {
       try {
@@ -172,8 +183,10 @@ try {
     true,
   );
   await page.click("#cancel");
+  await presented(page);
   assert.equal(await param("muscleArm"), 0);
   await page.click("#apply");
+  await presented(page);
   await page.click("#accept");
   assert.equal(await param("muscleArm"), 23);
   await choose("tabs", 3);
@@ -184,6 +197,7 @@ try {
   ]);
   const saved = await file.path();
   await page.click("#reset");
+  await presented(page);
   assert.deepEqual(await read(), initial);
   assert.deepEqual(
     await page.evaluate((v) => window.eterna.restore(v), legacy),

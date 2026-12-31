@@ -1,6 +1,10 @@
 # Eterna Appearance Builder
 
-[Edit Bethany in 3D](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en) · [Compare materials](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=en&compare=neck) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md)
+[Open the full-body workshop](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [Edit Bethany in 3D](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en) · [Compare materials](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=en&compare=neck) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md)
+
+The **workshop** preview uses a single dressed body throughout editing. Select 全身 for four poses, drag to turn, use Shift-drag to pan, scroll to zoom and double-click a point to focus. The lower-left button pauses idle motion. Reduced motion starts paused. The workshop UI is in Simplified Chinese. The classic editor is still available in English and Simplified Chinese.
+
+Save your look before switching editors. The workshop reads classic Bethany JSON. Reopen workshop saves in the workshop to keep pose, iris and finish extras. The classic editor does not preserve those extras. The seated preview has no chair, and clothing may intersect at the collar, shoulders and elbows. No film-quality cloth or motion validation is implied.
 
 The 3D editor opens on Bethany Morgan, a fictional 43-year-old resident. Drag her features on the model, change the curls, test an expression and inspect the result in three lighting setups. The editor runs in the browser with WebGL 2. No account, paid software, API key or remote renderer is required.
 
@@ -20,7 +24,7 @@ Run `npm run demo:archive` after dependency installation to compare exports from
 
 ## What ships
 
-The browser downloads the public display geometry, resampled hair, clothing and pose data. The public skin, eyes and regional textures are procedural and differ from the production look. The portrait and body are separate previews. Muscle controls deform the surface. The shirt and curls do not run a physics simulation. **P1 JSON** exports parameters only. Production files, research scans, voices and private services stay outside the release.
+The browser downloads the public display geometry, resampled hair, clothing and pose data. The public skin, eyes and regional textures are procedural and differ from the production look. The classic editor uses separate portrait and body previews. Muscle controls deform the surface. The shirt and curls do not run a physics simulation. **P1 JSON** exports parameters only. Production files, research scans, voices and private services stay outside the release.
 
 Studio has Chinese and English controls. Some messages and local text commands remain Chinese. The [illustrated editor](https://jerryyork3516.github.io/eterna-appearance-builder/portrait.html) remains available with its four presets, Creator and Designer modes, [12 draft languages](docs/quickstart.md) and original save format. [Compare both save formats](docs/format.md).
 

@@ -2255,6 +2255,9 @@ vec3 epReflection(IncidentLight light, vec3 n, vec3 viewDir) {
 
     return { blendNeck };
   })();
+  // Both editors share the same regional shader, hair solver and portrait lighting.
+  // The dressed workshop installs a full-body rig and its own garment deformation.
+  if (M.workshop) return;
   M["wardrobe"] = (() => {
     // Studio03 R25 Preview only. The neutral full-body rig has its own geometry.
     function ramp(a) {

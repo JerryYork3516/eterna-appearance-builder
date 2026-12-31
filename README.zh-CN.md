@@ -1,6 +1,10 @@
 # Eterna 外观构建器
 
-[打开 Bethany 三维编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
+[打开全身工坊](https://jerryyork3516.github.io/eterna-appearance-builder/workshop.html) · [打开 Bethany 三维编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
+
+**全身工坊**在调整五官时也保留衣装和姿势。点「全身」切换四种姿势。拖动旋转，按住 Shift 拖动平移，滚轮缩放，双击部位聚焦。左下角可暂停待机，系统启用减少动态时默认暂停。工坊目前为简体中文，经典编辑器可切换简中和英文。
+
+切换前请保存档案。工坊可读取旧版 Bethany JSON。工坊新档请在工坊重开，经典版不会保留新增的姿势、虹膜色和质感选项。坐姿预览未放椅子，领口、肩肘仍可能穿插。影视布料和连续表演尚未验收。
 
 三维编辑器默认打开 43 岁的虚构角色 Bethany Morgan。在模型上直接拖动五官、改变卷发和体型，再换光线检查效果。浏览器需支持 WebGL 2，无需注册、付费软件或 API 密钥。
 
@@ -20,7 +24,7 @@
 
 ## 公开内容与差异
 
-浏览器会下载经过处理的 Bethany 展示模型、重采样发丝、服装与姿势数据。公开版使用程序生成的皮肤、眼睛与分区纹理，肤质和制作版有差异。定妆与全身分开预览，肌肉是局部外形控制，衬衫和卷发没有实时物理模拟。「导出 P1」只导出参数。制作工程、研究限定扫描、声音和私有服务均未公开。
+浏览器会下载经过处理的 Bethany 展示模型、重采样发丝、服装与姿势数据。公开版使用程序生成的皮肤、眼睛与分区纹理，肤质和制作版有差异。经典版将定妆与全身分开预览，肌肉是局部外形控制，衬衫和卷发没有实时物理模拟。「导出 P1」只导出参数。制作工程、研究限定扫描、声音和私有服务均未公开。
 
 三维界面支持简中和英文，部分提示和本地短指令仍为中文。[二维肖像编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/portrait.html?lang=zh-CN)保留四个预设、简易与专业模式、[12 种语言初稿](docs/quickstart.md)和原有存档。两种编辑器的[存档格式](docs/format.md)不同。
 

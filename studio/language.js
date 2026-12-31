@@ -9,6 +9,7 @@
   const labels = {
     正在载入: "Loading ",
     三维模型: "3D model",
+    "全身工坊 ↗": "Workshop ↗",
     人体材质: "Materials",
     撤销: "Undo",
     重做: "Redo",

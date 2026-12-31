@@ -1,0 +1,154 @@
+import { presented } from "./present.mjs";
+import assert from "node:assert/strict";
+import { mkdir } from "node:fs/promises";
+import { chromium } from "playwright";
+import { serve } from "../scripts/serve.mjs";
+
+const host = process.env.EAB_DEMO ? null : await serve();
+const url = new URL("workshop.html", process.env.EAB_DEMO || host.url);
+let browser;
+try {
+  await mkdir("artifacts", { recursive: true });
+  browser = await chromium.launch({
+    channel: "chrome",
+    args: ["--enable-unsafe-swiftshader", "--disable-background-networking"],
+  });
+  const page = await browser.newPage({
+    viewport: { width: 1250, height: 770 },
+    locale: "zh-CN",
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text().slice(0, 250));
+  });
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  await page.route("**/*", (r) => {
+    const target = new URL(r.request().url());
+    if (!/^https?:/.test(target.protocol) || target.origin === url.origin)
+      return r.continue();
+    errors.push(target.origin);
+    return r.abort();
+  });
+  await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: 90000 });
+  const ready = () =>
+    page.waitForFunction(
+      () =>
+        window.eterna?.coverage ||
+        document.querySelector("#status").innerText.startsWith("Bethany · "),
+      null,
+      { timeout: 90000 },
+    );
+  await ready();
+  assert.deepEqual(errors, []);
+  const sample = () =>
+    page.evaluate(() => ({
+      record: window.eterna.record(),
+      cam: window.eterna.inspect().cam,
+      coverage: window.eterna.coverage(),
+      idle: window.eterna.motion().frames,
+    }));
+  const before = await sample();
+  function covered(coverage) {
+    assert.equal(coverage.dressed, true);
+    assert.deepEqual(coverage.idleUnsupported, []);
+    const { faces, uncoveredVertices, uncoveredFaces, rows, maxError } =
+      coverage.skin;
+    assert.equal(faces, 60816);
+    assert.equal(uncoveredFaces + uncoveredVertices, 0);
+    assert.ok(maxError < 0.001);
+    assert.equal(Object.keys(rows).length, 11);
+    for (const region of Object.values(rows)) assert.ok(region.faces > 0);
+  }
+  covered(before.coverage);
+  assert.equal(Object.keys(before.record.parameters).length, 82);
+  assert.equal(before.record.extras.previewPose, "relaxed");
+  await page.waitForFunction(
+    (n) => window.eterna.motion().frames > n,
+    before.idle,
+  );
+  await presented(page);
+  await page.click("#play");
+  await presented(page);
+  assert.equal(
+    await page.evaluate(() => window.eterna.motion().playing),
+    false,
+  );
+  const snap = async (k) =>
+    page.screenshot({ path: "artifacts/work-" + k + ".png" });
+  await snap("portrait");
+  await page.mouse.move(370, 330);
+  await page.mouse.down();
+  await page.mouse.move(476, 348, { steps: 4 });
+  await page.mouse.up();
+  const turned = await sample();
+  assert.notEqual(turned.cam.ry, before.cam.ry);
+  await page.mouse.wheel(0, -200);
+  await page.waitForFunction(
+    (span) => window.eterna.inspect().cam.span !== span,
+    turned.cam.span,
+  );
+  assert.deepEqual((await sample()).record, before.record);
+  await presented(page);
+  await page.click("#all");
+  const settle = async () => {
+    await page.waitForFunction(() => window.eterna.inspect().tab === "姿势");
+    await page.waitForTimeout(750);
+    await presented(page);
+  };
+  await settle();
+  await snap("standing");
+  for (const [label, value] of [
+    ["原站姿", 0],
+    ["屈肘", 2],
+    ["放松站立", "relaxed"],
+    ["坐姿", "seated"],
+  ]) {
+    await page
+      .locator("#panel .grid button")
+      .filter({ hasText: label })
+      .first()
+      .click();
+    await settle();
+    const curr = await sample();
+    covered(curr.coverage);
+    assert.equal(
+      typeof value === "number"
+        ? curr.record.parameters.pose
+        : curr.record.extras.previewPose,
+      value,
+    );
+    if (value === 0) await snap("original");
+  }
+  await snap("seated");
+  const saved = (await sample()).record;
+  await page.click("#mode");
+  assert.deepEqual((await sample()).record, saved);
+  const plain = await page.evaluate((d) => window.eterna.restore(d), {
+    schema: saved.schema,
+    residentId: "bethany",
+    parameters: saved.parameters,
+  });
+  assert.deepEqual(plain.parameters, saved.parameters);
+  assert.deepEqual(
+    await page.evaluate((d) => window.eterna.restore(d), saved),
+    saved,
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(600);
+  assert.ok(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  );
+  await snap("mobile");
+  assert.deepEqual(errors, []);
+  console.log(
+    "Workshop: WebGL, 11 weighted regions, idle, navigation, clothing, four poses and archive round trip OK",
+  );
+} finally {
+  await browser?.close();
+  host?.server.close();
+}
