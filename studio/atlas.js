@@ -230,7 +230,6 @@ function select(id) {
   }
   $("title").textContent = a.name;
   $("group").textContent =
-    "STUDIO 04　/　" +
     groups.find((x) => x[1].includes(id))[0] +
     "　/　" +
     String(groups.flatMap((g) => g[1]).indexOf(id) + 1).padStart(2, "0");

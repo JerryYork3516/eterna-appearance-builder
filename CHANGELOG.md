@@ -1,5 +1,10 @@
 # Changelog / 更新记录
 
+## 0.3.0-rc.1 · Candidate / 候选版
+
+- Use Eterna Appearance Builder across the editors. Keep the 3D save schema and material viewer handoff intact. 统一名称，保留三维存档和材质库往返。
+- Generate a [preview inventory](docs/maintainers.md#preview-inventory) from the published web assets at build time. 每次构建核对已有网页资源，无需另存一份模型。
+
 ## 0.2.0
 
 - [Local source archive](docs/resident-archive.md) with pinned recipes, tiered texture previews and optional Pip reconstruction in Blender. 新增本地母版、分级预览、版本化配方和原创测试居民的还原检查。

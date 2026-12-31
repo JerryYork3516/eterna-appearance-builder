@@ -27,8 +27,18 @@ For each PR, inspect the Actions summary for the current revision. The two requi
 
 每次提交后重新核对差异、Actions 摘要和相应的 CodeQL 报告。change-review 拦截部分私有配置、原始媒体、异常文件和路径。标为 Inspect 的项目由维护者或授权助手结合主线复核，记录处理依据。appearance-check 验证编辑、语言、布局和存档。规则无法保证找出所有敏感信息，推送前仍须检查。禁止无人值守自动合并。
 
-## Studio 04 release checks / 三维版检查
+## 3D editor release checks / 三维版检查
 
 - Check the proposed web packets and image metadata locally, then verify each asset against [the provenance list](../ASSETS.md). Keep private generators, raw sources, captured audio, unrelated files and private service addresses outside both Git and the hosted build.
 - Run `npm run check` in a clean checkout with Node 24 and Chrome. Check Face, Body and Materials on the deployed version, including the same-tab return. Run `EAB_DEMO=https://jerryyork3516.github.io/eterna-appearance-builder/ npm run test:studio` for the online checks. The browser tests use a software GPU where necessary. They do not establish hardware performance or artistic quality.
 - 先核对模型包、图片元数据与来源，再提交。网页检查需覆盖面部、全身和材质库往返，代码检查不能替代实机查看。回退时按已验证提交整体恢复页面与配套数据。
+
+## Preview inventory
+
+Continue on the same editor and entry URL. Use a short Git branch for each change and a SemVer tag for an approved release. Treat the application version, file schema and resident assets as separate versions. Open the saved v0.2 fixture in the current editor before release. Preserve the existing storage keys and the material viewer return path.
+
+After `npm run build`, compare `dist/preview-manifest.json` across revisions. Its `contentSha256` covers the compact JSON array of ordered file paths, byte counts and SHA-256 values for the web model and texture files only. A branding change must preserve this digest. The inventory contains no original masters and cannot authorize film export. For rollback, redeploy a verified revision with its corresponding assets after review.
+
+Run `npm run test:studio` on each revision. Keep the initial screenshot and frame digest from `artifacts/neutral.*` outside Git. Use a clean browser with the same viewport, lighting, camera and rendering backend. Inspect visual differences even when parameters agree. Different graphics drivers can change pixels.
+
+同一入口持续迭代。发布号、存档格式、资产版本分别维护。核对旧档、同机位截图与网页资源摘要。构建清单只记录网页模型与贴图，不能替代影视母版。保留每轮对照到项目外的审查目录，回退时整套恢复已核验版本与配套资源。

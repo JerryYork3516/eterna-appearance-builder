@@ -2,7 +2,7 @@
 
 [Edit Bethany in 3D](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en) · [Compare materials](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=en&compare=neck) · [简体中文](README.zh-CN.md) · [Contribute](CONTRIBUTING.md)
 
-Studio 04 opens on Bethany Morgan, a fictional 43-year-old resident. Drag her features on the model, change the curls, test an expression and inspect the result in three lighting setups. The editor runs in the browser with WebGL 2. No account, paid software, API key or remote renderer is required.
+The 3D editor opens on Bethany Morgan, a fictional 43-year-old resident. Drag her features on the model, change the curls, test an expression and inspect the result in three lighting setups. The editor runs in the browser with WebGL 2. No account, paid software, API key or remote renderer is required.
 
 [![Bethany in the public WebGL editor, with the face controls open](docs/studio.png)](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en)
 

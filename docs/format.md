@@ -1,6 +1,6 @@
 # Appearance component / 外观组件
 
-## Studio 04 · 3D
+## 3D editor · 三维编辑器
 
 The web character has a separate JSON format. Use the returned record as the saved file. Open the [studio](https://jerryyork3516.github.io/eterna-appearance-builder/) and wait for the preview to load before using this local console example.
 

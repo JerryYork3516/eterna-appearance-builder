@@ -115,7 +115,7 @@ const adjust = (k: Control, n: number) => ({
 function panel() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Eterna · " + label("builder");
+  document.title = "Eterna Appearance Builder · " + label("builder");
   get("title").textContent = label("builder");
   get("hint").textContent = label("hint");
   get("language").querySelector("span")!.innerHTML = icon("globe");

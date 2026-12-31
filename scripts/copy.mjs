@@ -1,4 +1,5 @@
-import { copyFile, cp } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { copyFile, cp, readFile, readdir, writeFile } from "node:fs/promises";
 await cp("studio", "dist", { recursive: true });
 for (const [from, to] of Object.entries({
   "app/index.html": "portrait.html",
@@ -11,3 +12,28 @@ for (const [from, to] of Object.entries({
   "node_modules/three/LICENSE": "three-license.txt",
 }))
   await copyFile(from, "dist/" + to);
+
+// Keep the web inventory separate from original source packages and save files.
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const files = [];
+for (const dir of ["actor", "maps"]) {
+  for (const name of (await readdir("studio/" + dir)).sort()) {
+    const path = dir + "/" + name;
+    const bytes = await readFile("dist/" + path);
+    files.push({ path, bytes: bytes.length, sha256: hash(bytes) });
+  }
+}
+const { version } = JSON.parse(await readFile("package.json", "utf8"));
+await writeFile(
+  "dist/preview-manifest.json",
+  JSON.stringify(
+    {
+      schema: "eterna.web-preview/1",
+      version,
+      contentSha256: hash(JSON.stringify(files)),
+      files,
+    },
+    null,
+    2,
+  ) + "\n",
+);
