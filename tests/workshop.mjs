@@ -1,11 +1,11 @@
 import { presented } from "./present.mjs";
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { readFile, mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 import { serve } from "../scripts/serve.mjs";
 
 const host = process.env.EAB_DEMO ? null : await serve();
-const url = new URL("workshop.html", process.env.EAB_DEMO || host.url);
+const url = new URL(process.env.EAB_DEMO || host.url);
 let browser;
 try {
   await mkdir("artifacts", { recursive: true });
@@ -144,6 +144,57 @@ try {
     ),
   );
   await snap("mobile");
+  if (host) {
+    // Exercise the double-clickable file with HTTP disabled. Use only the
+    // public fixture maps, never a developer's skin set.
+    await page.context().setOffline(true);
+    const sent = [];
+    page.on("request", (r) => {
+      if (/^https?:/.test(r.url())) sent.push(r.url());
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(new URL("../dist/Bethany.html", import.meta.url).href, {
+      waitUntil: "domcontentloaded",
+      timeout: 90000,
+    });
+    await ready();
+    const standAlone = await sample();
+    assert.deepEqual(standAlone.record, before.record);
+    covered(standAlone.coverage);
+    assert.deepEqual(
+      await page.evaluate((d) => window.eterna.restore(d), saved),
+      saved,
+    );
+    await page.click("#showLibrary");
+    const maps = await Promise.all(
+      [
+        "FaceBareP1",
+        "FaceBareRough",
+        "FaceNormal",
+        "BodyColorP1",
+        "BodyRough",
+        "BodyNormal",
+      ].map(async (name, i) => ({
+        name: name + ".webp",
+        mimeType: "image/webp",
+        buffer: await readFile("dist/maps/neck-" + (i % 3) + ".webp"),
+      })),
+    );
+    await page.setInputFiles("#maps", maps.slice(1));
+    await page.waitForFunction(() =>
+      document.querySelector("#skinStatus").textContent.includes("六张"),
+    );
+    assert.ok(await page.isHidden("#localBadge"));
+    await page.setInputFiles("#maps", maps);
+    await page.waitForSelector("#localBadge");
+    await presented(page);
+    await page.click("#showLibrary");
+    await page.click("#resetSkin");
+    await page.waitForSelector("#localBadge", { state: "hidden" });
+    await presented(page);
+    assert.deepEqual((await sample()).record, saved);
+    assert.deepEqual(sent, []);
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Workshop: WebGL, 11 weighted regions, idle, navigation, clothing, four poses and archive round trip OK",

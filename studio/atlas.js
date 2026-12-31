@@ -244,7 +244,7 @@ function select(id) {
     ? "在 Bethany 上查看 ↗"
     : "打开外观构建器 ↗";
   $("builder").href =
-    "index.html" +
+    "classic.html" +
     (new URLSearchParams(location.search).has("resume") ? "?resume=1" : "") +
     (isLive(id) ? "#" + id : "");
   $("download").textContent = "点击下载 512 × 512 WebP 通道。";

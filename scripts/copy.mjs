@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import { copyFile, cp, readFile, readdir, writeFile } from "node:fs/promises";
+import { portable } from "./portable.mjs";
 await cp("studio", "dist", { recursive: true });
 for (const [from, to] of Object.entries({
+  "studio/workshop.html": "index.html",
   "app/index.html": "portrait.html",
   "app/style.css": "style.css",
   "app/mark.svg": "mark.svg",
@@ -37,3 +39,4 @@ await writeFile(
     2,
   ) + "\n",
 );
+await portable(files);

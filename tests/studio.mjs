@@ -77,7 +77,7 @@ try {
           new Uint8Array(await crypto.subtle.digest("SHA-256", a)),
         ).join(".");
       });
-  await page.goto(url.href, {
+  await page.goto(new URL("classic.html", url).href, {
     timeout: 90000,
     waitUntil: "domcontentloaded",
   });

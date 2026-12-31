@@ -8,8 +8,13 @@
   <link rel="icon" href="mark.svg" />
   <header>
     <strong
-      ><a href="./" class="back" aria-label="返回经典编辑器" title="经典编辑器"
-        >‹</a
+      ><button
+        id="showLibrary"
+        aria-label="工坊菜单"
+        aria-haspopup="dialog"
+        title="工坊菜单"
+      >
+        ☰</button
       ><svg
         width="30"
         height="30"
@@ -37,7 +42,12 @@
     <section>
       <canvas id="model" aria-label="Bethany 三维预览"></canvas>
       <div id="marks"></div>
-      <div id="name">Bethany Morgan<small>43 岁　/　定妆</small></div>
+      <div id="name">
+        Bethany Morgan<small
+          ><span id="stateLabel">43 岁　/　定妆</span
+          ><span id="localBadge" hidden>　·　本机皮肤</span></small
+        >
+      </div>
       <div id="camera">
         <button id="center">回正</button><button id="side">侧面</button
         ><button id="all">全身</button>
@@ -69,6 +79,41 @@
       </footer>
     </aside>
   </main>
+  <dialog id="library" aria-labelledby="libTitle">
+    <div class="row">
+      <b id="libTitle">工坊菜单</b
+      ><button id="closeLibrary" aria-label="关闭工坊菜单">关闭 ×</button>
+    </div>
+    <div class="row" id="links">
+      <a id="offline" download="Bethany.html" href="Bethany.html"
+        >下载离线工坊</a
+      ><a id="classic" href="classic.html">经典编辑器 ↗</a>
+    </div>
+    <h3>本机皮肤</h3>
+    <p>
+      同时选择脸和身体的六张贴图。文件留在浏览器内，不会上传或写入档案。下次打开需重新选择。
+    </p>
+    <details>
+      <summary>查看文件名</summary>
+      <p>
+        FaceBareP1 · FaceBareRough · FaceNormal<br />BodyColorP1 · BodyRough ·
+        BodyNormal
+      </p>
+      <p>支持 JPG、PNG、WebP。法线使用 OpenGL 方向。</p>
+    </details>
+    <p role="status" id="skinStatus">正在使用内置皮肤。</p>
+    <div class="row">
+      <button class="main" id="pick">选择贴图</button
+      ><button hidden id="resetSkin">恢复内置</button>
+    </div>
+    <input
+      type="file"
+      id="maps"
+      multiple
+      hidden
+      accept="image/png,image/jpeg,image/webp"
+    />
+  </dialog>
   <dialog id="edit">
     <div class="row"><b>参数试调</b><button id="dismiss">取消 ×</button></div>
     <p>本地指令或参数 JSON · 预览后才决定是否保留</p>

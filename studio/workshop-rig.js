@@ -1608,6 +1608,7 @@ export function workshopRig(M) {
         variation = { value: 1 },
         offset = { value: 0 };
       const uniforms = {
+        uStock: { value: 1 },
         uNeck: { value: tex.BodyColorP1 },
         uMix: bare,
         uValue: factors,
@@ -1642,6 +1643,22 @@ export function workshopRig(M) {
     float rootA=texture2D(uRoot,vMapUv).r*(1.-gate);
     vec3 low=textureLod(map,vMapUv,5.).rgb;
     rawCol+=uMix*(uAmt-1.)*(rawCol-low)*gate;
+    // Balance the painted orbital tint before makeup. Project only the
+    // cavity occlusion in model space, leaving the nose wings untouched.
+    vec2 fxy=vec2(abs(pointV.x),pointV.y);
+    float frontGrade=uStock*uMix*smoothstep(-39.,-15.,pointV.z);
+    vec2 peri=(fxy-vec2(32.,0.))/vec2(21.,13.);
+    float orbit=exp(-dot(peri,peri))*frontGrade;
+    vec3 neutralSkin=dot(rawCol,vec3(.2126,.7152,.0722))*vec3(1.43,.904,.735);
+    rawCol=mix(rawCol,neutralSkin,orbit*.80);
+    vec2 air=(fxy-vec2(8.6,-41.1))/vec2(6.4,5.);
+    float inlet=(1.-smoothstep(.16,1.,dot(air,air)))*smoothstep(7.,14.,pointV.z)
+                *(1.-smoothstep(22.,28.,pointV.z));
+    vec2 alar=(fxy-vec2(11.,-38.))/vec2(18.,13.);
+    float noseSheen=exp(-dot(alar,alar));
+    rawCol*=1.-.59*inlet*frontGrade;
+    deltaR+=frontGrade*(.022-.102*noseSheen);
+    rawCol+=frontGrade*.25*(rawCol-low)*gate;
     `;
             data.layers.forEach((x, i) => {
               let mask = [
@@ -1687,7 +1704,7 @@ export function workshopRig(M) {
             ),
           );
           let decl =
-            "varying float seamV;varying vec3 pointV;uniform sampler2D uNeck;uniform float uMix,uAmt,uOffset,uValue[7];uniform sampler2D uBase,uCos,uZone,uRoot;\n";
+            "varying float seamV;varying vec3 pointV;uniform sampler2D uNeck;uniform float uStock,uMix,uAmt,uOffset,uValue[7];uniform sampler2D uBase,uCos,uZone,uRoot;\n";
           sh.fragmentShader =
             decl +
             sh.fragmentShader
@@ -2003,6 +2020,9 @@ export function workshopRig(M) {
       return {
         paint,
         size,
+        useStockSkin(active) {
+          uniforms.uStock.value = Number(active);
+        },
         tex,
         r,
         project,

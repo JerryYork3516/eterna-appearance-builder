@@ -1,3 +1,4 @@
+import { imageURL, packet } from "./assets.js";
 import { recipe } from "./resident.js";
 import * as three from "./three.module.min.js";
 import { unzlibSync, zlibSync } from "./fflate.js";
@@ -45,13 +46,11 @@ async function load(maps) {
   async function request(key) {
     if (urls.has(key)) {
       const im = new Image();
-      im.src = key;
+      im.src = imageURL(key);
       await im.decode();
       textures.set(key, im);
     } else {
-      const response = await fetch("./actor/" + key + ".json");
-      if (!response.ok) throw Error(key + " " + response.status);
-      packets[[...names, ...extra].indexOf(key)] = await response.json();
+      packets[[...names, ...extra].indexOf(key)] = await packet(key);
     }
   }
   async function worker() {
@@ -197,6 +196,7 @@ try {
   const retry = document.createElement("button");
   retry.textContent = "重试 / Retry";
   retry.onclick = () => location.reload();
-  status.append(retry, fallback);
+  status.append(retry);
+  if (location.protocol !== "file:") status.append(fallback);
   console.error(e);
 }
