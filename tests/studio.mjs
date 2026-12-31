@@ -1,7 +1,7 @@
 import { capture } from "./capture.mjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { serve } from "../scripts/serve.mjs";
 
 const host = process.env.EAB_DEMO ? null : await serve();
@@ -93,7 +93,22 @@ try {
   assert.equal(initial.residentId, "bethany");
   assert.equal(Object.keys(initial.parameters).length, 82);
   assert.equal(await page.locator("#tabs button").count(), 8);
+  const brand = "Eterna Appearance Builder";
+  assert.equal(await page.title(), brand + " · Bethany Morgan");
+  assert.equal(
+    await page.locator("header .caption").innerText(),
+    "Appearance Builder",
+  );
   const straight = await frame();
+  await page.screenshot({ path: "artifacts/neutral.png" });
+  await writeFile(
+    "artifacts/neutral.json",
+    JSON.stringify({ initial, straight }, null, 2),
+  );
+  const legacy = JSON.parse(
+    await readFile(new URL("./bethany-v0.2.json", import.meta.url), "utf8"),
+  );
+  assert.deepEqual(initial, legacy);
   await choose("variant", 1);
   assert.notEqual(await frame(), straight);
   await choose("variant", 0);
@@ -170,6 +185,10 @@ try {
   const saved = await file.path();
   await page.click("#reset");
   assert.deepEqual(await read(), initial);
+  assert.deepEqual(
+    await page.evaluate((v) => window.eterna.restore(v), legacy),
+    legacy,
+  );
   await page.locator("#file").setInputFiles(saved);
   await page.waitForFunction(() => window.eterna.read().muscleArm === 23);
   assert.deepEqual(await read(), final);
@@ -221,6 +240,8 @@ try {
   await page.setViewportSize({ width: 1176, height: 770 });
   await page.click('header a[href="gallery.html"]');
   await page.waitForSelector('main[aria-busy="false"] #nav button');
+  assert.ok((await page.title()).startsWith(brand));
+  assert.doesNotMatch(await page.locator("#group").innerText(), /studio\s*04/i);
   assert.equal(await page.locator("#compare").isEnabled(), true);
   await page.click("#compare");
   assert.equal(await page.locator("#nav button").count(), 19);
@@ -248,7 +269,7 @@ try {
   assert.deepEqual(await read(), final);
   assert.deepEqual(errors, []);
   console.log(
-    "Studio04 · 8 panels, WebGL, face drag, undo/redo, gaze, blink, 3 poses, 4 inspection modes, save/reload, validation and 19 regions passed.",
+    "Eterna Appearance Builder · 8 panels, WebGL, face drag, undo/redo, gaze, blink, 3 poses, 4 inspection modes, save/reload, validation and 19 regions passed.",
   );
 } finally {
   await browser?.close();

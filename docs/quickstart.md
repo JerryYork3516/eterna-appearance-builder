@@ -1,6 +1,6 @@
 # Eterna · Quick start
 
-## Studio 04 · 3D
+## 3D editor · 三维编辑器
 
 [Edit Bethany](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=en) with **Face → Show points**. Drag a feature, try another light, then save the JSON. See the [English guide](../README.md).
 

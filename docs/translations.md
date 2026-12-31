@@ -1,6 +1,6 @@
 # Translation guide / 翻译指南
 
-Studio 04 has draft Simplified Chinese and English controls in [language.js](../studio/language.js). Test both on a changed look. Keep parameter keys and JSON untouched. Some diagnostics and local text commands are in Chinese. The 12-locale table below covers the separate illustrated editor.
+The 3D editor has draft Simplified Chinese and English controls in [language.js](../studio/language.js). Test both on a changed look. Keep parameter keys and JSON untouched. Some diagnostics and local text commands are in Chinese. The 12-locale table below covers the separate illustrated editor.
 
 三维版有简中和英文界面初稿，尚未完成母语校对。以下 12 种语言覆盖二维编辑器。
 

@@ -7,7 +7,6 @@
     choice ||= localStorage.getItem("eterna.studio.language");
   } catch {}
   const labels = {
-    居民构建器: "Resident Studio",
     正在载入: "Loading ",
     三维模型: "3D model",
     人体材质: "Materials",

@@ -2,7 +2,7 @@
 
 [打开 Bethany 三维编辑器](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN) · [对比人体材质](https://jerryyork3516.github.io/eterna-appearance-builder/gallery.html?lang=zh-CN&compare=neck) · [English](README.md) · [参与贡献](CONTRIBUTING.md)
 
-Studio 04 默认打开 43 岁的虚构角色 Bethany Morgan。在模型上直接拖动五官、改变卷发和体型，再换光线检查效果。浏览器需支持 WebGL 2，无需注册、付费软件或 API 密钥。
+三维编辑器默认打开 43 岁的虚构角色 Bethany Morgan。在模型上直接拖动五官、改变卷发和体型，再换光线检查效果。浏览器需支持 WebGL 2，无需注册、付费软件或 API 密钥。
 
 [![公开版实机画面，Bethany 与面部调节工具](docs/studio-zh.png)](https://jerryyork3516.github.io/eterna-appearance-builder/?lang=zh-CN)
 
