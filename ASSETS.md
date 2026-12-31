@@ -5,6 +5,8 @@ The MIT license in this repository covers original editor code, documentation an
 | Item | Source | Scope |
 | --- | --- | --- |
 | `studio/actor/*.json` | Bethany Morgan, an Eterna fictional character. Display meshes, clothing, eye and hair geometry, joint positions and pose fields prepared for this web editor. Geometry is quantized and strands are resampled. | The project owner authorized publication for this interactive web example. Browser users receive the files. No independent MIT grant to the character, likeness, geometry, hair, clothing or pose assets. Use your own assets for a separate character product or obtain permission. |
+| `studio/actor/outfit*.json`, `posture.json`, `lock-fit*.json` | New fitted preview blouse, trousers, two poses and hair offsets over the existing Bethany display assets. Positions use the web scale, with 31 samples per main guide and nine per fine guide. | Same interactive example scope as the other Bethany display files. |
+| `studio/maps/palm-sole.webp` | Procedurally drawn 512 px pressure, crease and temperature mask, lossless WebP | Original demo material. No captured skin. |
 | `docs/studio*.png` | Actual browser captures of the public editor and web character | Same character scope as above |
 | `studio/maps/Linen*.webp` | [Poly Haven Rough Linen](https://polyhaven.com/a/rough_linen), converted to WebP | [CC0](https://polyhaven.com/license) |
 | Other WebP maps | Synthetic pigmentation, relief, roughness, cosmetics, iris, root masks and 19 procedural tiles created for this editor | Project-generated demo materials. No research scans or photographs. Region sizes are illustrative. |

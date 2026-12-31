@@ -4,6 +4,17 @@ import { unzlibSync, zlibSync } from "./fflate.js";
 import { mount, regions } from "./studio.js";
 import "./regions.js";
 const status = document.querySelector("#status");
+const workshop = document.documentElement.hasAttribute("data-workshop");
+const fits = ["neutral", "relaxed", "seated", "elbow", "raise"];
+const extra = workshop
+  ? [
+      "posture",
+      "outfit",
+      "lock-fit0",
+      "lock-fit1",
+      ...fits.map((key) => "outfit-" + key),
+    ]
+  : [];
 const names = [
   "look",
   "form",
@@ -27,7 +38,7 @@ async function load(maps) {
   ]);
   const textures = new Map(),
     packets = [];
-  const jobs = [...names, ...urls];
+  const jobs = [...names, ...extra, ...urls];
   const total = jobs.length;
   let done = 0,
     failed = false;
@@ -40,7 +51,7 @@ async function load(maps) {
     } else {
       const response = await fetch("./actor/" + key + ".json");
       if (!response.ok) throw Error(key + " " + response.status);
-      packets[names.indexOf(key)] = await response.json();
+      packets[[...names, ...extra].indexOf(key)] = await response.json();
     }
   }
   async function worker() {
@@ -153,13 +164,31 @@ try {
   ];
   status.textContent = "Bethany Morgan　·　WebGL 2";
   window.bethany = {
-    Preview: { ...look, ...cloth, ...collar, hair: groom(hair) },
+    Preview: { ...look, ...cloth, ...collar, hair: groom(hair.slice(0, 4)) },
     Neutral,
     layers,
     maps,
   };
   window.eternaBody = { ...body, poses: [p0, p1, p2] };
-  mount({ recipe, three, textures, fflate: { unzlibSync, zlibSync } });
+  const M = {
+    recipe,
+    three,
+    textures,
+    fflate: { unzlibSync, zlibSync },
+    workshop,
+  };
+  mount(M);
+  if (workshop) {
+    const [pose, fit, a, b, ...clothes] = packets.slice(names.length);
+    window.eternaPose04 = pose;
+    window.eternaFit02 = {
+      ...fit,
+      hair: { ...fit.hair, hair: [a.offsets, b.offsets] },
+      poses: Object.fromEntries(fits.map((id, i) => [id, clothes[i]])),
+    };
+    const { openWorkshop } = await import("./workshop.js");
+    await openWorkshop(M);
+  }
 } catch (e) {
   status.textContent = "Bethany · " + e.message;
   const fallback = document.createElement("a");

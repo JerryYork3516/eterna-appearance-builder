@@ -1229,6 +1229,39 @@
         padding-inline: 1px;
       }
     }
+    @media (max-width: 1200px) {
+      header .caption {
+        display: none;
+      }
+    }
+    .launch {
+      display: inline-block;
+      font-size: 13px;
+      color: #b6e6d6;
+      white-space: nowrap;
+      text-decoration: none;
+      padding: 5px 8px;
+      border: 1px solid #426350;
+      border-radius: 9px;
+    }
+    @media (max-width: 680px) {
+      header .group strong,
+      header .group #brand {
+        display: none;
+      }
+      header .group .launch {
+        display: inline-block;
+      }
+    }
+    .launch:hover {
+      background: #224437;
+    }
+    @media (max-width: 700px) {
+      .launch {
+        font-size: 11px;
+        padding: 3px;
+      }
+    }
   </style>
   <header>
     <div class="group">
@@ -1242,7 +1275,8 @@
         <ellipse cx="16" cy="16" rx="8" ry="14" transform="rotate(45 16 16)" />
         <ellipse cx="16" cy="16" rx="8" ry="14" transform="rotate(-45 16 16)" />
         <circle cx="16" cy="16" r="2" fill="currentColor" /></svg
-      ><strong>ETERNA</strong><span class="caption">Appearance Builder</span>
+      ><strong>ETERNA</strong><span class="caption">Appearance Builder</span
+      ><a class="launch" href="workshop.html">全身工坊 ↗</a>
     </div>
     <div class="right">
       <button id="language" aria-label="English / 简体中文">EN</button
